@@ -467,3 +467,7 @@ Owner asked for the home page's colors and look on every page, and for every pag
 ## Projects page redesign (2026-12-08)
 - New `src/styles/projects-page.css` (`pj-`), `src/components/ProjectsGrid.tsx`, `src/components/ProjectFlowShot.tsx`; rewritten `src/app/projects/page.tsx` (now fully static). Reuses `contact-page.css` and `about-page.css`.
 - Fixes: headline wrapped to three/four lines (`.cp-hero h1` 16ch cap from the Contact styles; removed on this page, wider headline column); card diagrams were cut mid-node (compact view shows three layers, one node each).
+
+## Expertise page redesign (2026-12-08)
+- New `src/styles/expertise-page.css` (`ex-`); rewritten `src/app/skills/page.tsx` (static). `next.config.ts`: `images.remotePatterns` for `images.unsplash.com` so `next/image` can optimise the decorative photos (alt="" since they're generic stock).
+- Fixes: hero stats wrapped 2+1 (now one row, flexible); "Core disciplines" label wrapped and misaligned the numbers (label shortened, tighter tracking).

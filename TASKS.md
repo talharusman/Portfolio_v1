@@ -224,3 +224,10 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] Verified: lint, tsc, build; no overflow 320–1920px; card diagrams never clipped mid-line; headline in two lines on desktop
 - [ ] The `?category=` URL filter from the old page is gone (filtering is client state now); old `ProjectsHero`, `ProjectsExplorer`, `FilteredProjectsExplorer` and the bento/ledger/dossier components are no longer rendered
 - [ ] Real screenshots would replace the architecture windows once the owner supplies them
+
+## Expertise page redesign (owner-supplied reference)
+- [x] `/skills` rebuilt from the owner's layout: hero with photo frames and stats, four service bands with the reference's Unsplash photos (owner asked for the same images; `images.unsplash.com` allowed in `next.config.ts`), capabilities grid, three-column toolkit, working-style card, closing card
+- [x] Real figures only: technologies counted from `skills.ts` (the reference said "15+"), 4 disciplines, 6 projects ("2+ years building" removed). Chips, "What you get" items and capability lines limited to resume-backed work (no GraphQL, GitHub Actions, CI/CD pipelines, monitoring or zero-downtime claims; "Deployment & DevOps" renamed "Deployment & Delivery")
+- [x] Verified: lint, tsc, build; no overflow 320–1920px; stat labels fit and align
+- [ ] The previous Expertise features (project-to-stack dependency matrix, technology inspector, sticky domain sections) are no longer rendered; their components remain in the repo
+- [ ] Stock photos are hotlinked from Unsplash; download them into `public/` before launch if you'd rather not depend on Unsplash's CDN

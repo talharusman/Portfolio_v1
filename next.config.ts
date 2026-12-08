@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    // Decorative stock photography on the Expertise page (owner-supplied design).
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+  },
   experimental: {
     // The Tailwind bundle is small, so inlining it removes a render-blocking
     // request on first load (Lighthouse estimated 150 to 185 ms on mobile).
