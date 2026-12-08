@@ -471,3 +471,6 @@ Owner asked for the home page's colors and look on every page, and for every pag
 ## Expertise page redesign (2026-12-08)
 - New `src/styles/expertise-page.css` (`ex-`); rewritten `src/app/skills/page.tsx` (static). `next.config.ts`: `images.remotePatterns` for `images.unsplash.com` so `next/image` can optimise the decorative photos (alt="" since they're generic stock).
 - Fixes: hero stats wrapped 2+1 (now one row, flexible); "Core disciplines" label wrapped and misaligned the numbers (label shortened, tighter tracking).
+
+## Experience page redesign v2 (2026-12-08)
+- New `src/styles/experience-page.css` (`xp-`); rewritten `src/app/experience/page.tsx`, reusing the cp/ab/pj/ex shared styles and the `ExperienceEffects` reveal (timeline dots turn accent as entries reveal).

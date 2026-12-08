@@ -231,3 +231,9 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] Verified: lint, tsc, build; no overflow 320–1920px; stat labels fit and align
 - [ ] The previous Expertise features (project-to-stack dependency matrix, technology inspector, sticky domain sections) are no longer rendered; their components remain in the repo
 - [ ] Stock photos are hotlinked from Unsplash; download them into `public/` before launch if you'd rather not depend on Unsplash's CDN
+
+## Experience page redesign, version 2 (owner-supplied reference "exprence page (2)")
+- [x] `/experience` rebuilt again from the owner's new layout: hero with photo frames (the reference's Unsplash images) and stats, big-year timeline cards, education and leadership panels, toolkit strip, closing card. Replaces the earlier "engineering log" version
+- [x] Real content only: the reference's "Two years of building / 2+ years / 8+ projects", invented 2023–2025 roles, BS Computer Science 2021–2025, Coursera/Meta certificates, open-source contributions and CI/CD were replaced with the resume's three roles (Bank Alfalah, Freelance, FAST-NUCES TA), the BS AI (Aug 2023 – May 2027), leadership and achievements. Headline changed to "Learning by building. Shipping for real."; first card says "Most recent" (not "Currently here": the internship ended Jul 2026)
+- [x] Verified: lint, tsc, build; no overflow 320–1920px; screenshots at 1440 and 390
+- [ ] `src/styles/experience-log.css` (the previous version) is no longer imported

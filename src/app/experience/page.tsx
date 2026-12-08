@@ -1,47 +1,29 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ExperienceEffects } from "@/components/ExperienceEffects";
 import { ObsidianPage } from "@/components/ObsidianPage";
 import { about } from "@/data/about";
-import {
-  achievements,
-  leadership,
-  technicalExperience,
-} from "@/data/experience";
-import { expertise } from "@/data/expertise";
-import { home } from "@/data/home";
-import { profile } from "@/data/profile";
+import { achievements, leadership, technicalExperience } from "@/data/experience";
 import { projects } from "@/data/projects";
 import { isTodo } from "@/data/projects/types";
 import { resume } from "@/data/resume";
 import { resumePdfAvailable } from "@/sections/ResumeSections";
-import "@/styles/experience-log.css";
+import "@/styles/contact-page.css";
+import "@/styles/about-page.css";
+import "@/styles/projects-page.css";
+import "@/styles/expertise-page.css";
+import "@/styles/experience-page.css";
 
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Engineering log: internship, freelance and teaching roles, leadership, education and achievements.",
+    "Roles, leadership and education: internship, freelance and teaching work behind the full-stack and AI engineering projects.",
 };
 
-type LogEntry = {
-  id: string;
-  kind: string;
-  /** Accent tag for roles and leadership; plain for study and achievements. */
-  hot: boolean;
-  period?: string;
-  title: string;
-  org: string;
-  /** Short line for the hero index card. */
-  indexNote: string;
-  desc: string;
-  points: string[];
-  chips: string[];
-};
-
-// Every technology named in a project's stack, to mark chips "used in a project".
-const projectStack = new Set(projects.flatMap((project) => project.stack));
-const listOf = (value: string[] | { todo: string } | undefined) =>
-  value && !isTodo(value) ? value : [];
+// Decorative photography from the owner-supplied design (Unsplash).
+const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
+const pad = (n: number) => String(n).padStart(2, "0");
 
 const roleKinds: Record<string, string> = {
   "Bank Alfalah Limited": "Internship",
@@ -49,96 +31,38 @@ const roleKinds: Record<string, string> = {
   "FAST-NUCES": "Teaching",
 };
 
-const entries: LogEntry[] = [
-  ...technicalExperience.map((entry, index) => ({
-    id: `role-${index}`,
-    kind: roleKinds[entry.organization] ?? "Role",
-    hot: true,
-    period: entry.period,
-    title: entry.position,
-    org: [entry.organization, entry.location].filter(Boolean).join(" · "),
-    indexNote: entry.organization,
-    desc: entry.summary,
-    points: listOf(entry.contributions),
-    chips: entry.technologies ?? [],
-  })),
-  ...leadership.map((entry, index) => ({
-    id: `lead-${index}`,
-    kind: "Leadership",
-    hot: true,
-    period: entry.period,
-    title: entry.position,
-    org: entry.organization,
-    indexNote: entry.organization,
-    desc: entry.summary,
-    points: listOf(entry.contributions),
-    chips: listOf(entry.responsibilities),
-  })),
-  {
-    id: "education",
-    kind: "Degree",
-    hot: false,
-    period: resume.education.period,
-    title: resume.education.degree,
-    org: `${resume.education.school} · ${resume.education.location}`,
-    indexNote: "FAST-NUCES, Karachi",
-    desc: about.background.paragraphs[1],
-    points: [],
-    chips: [...resume.education.coursework],
-  },
-  {
-    id: "achievements",
-    kind: "Achievement",
-    hot: false,
-    title: "Competitions and practice",
-    org: achievements
-      .map((item) => item.context)
-      .filter((v, i, a) => a.indexOf(v) === i)
-      .join(" · "),
-    indexNote: achievements.map((item) => `${item.title}, ${item.context}`)[0],
-    desc: "Competition results and structured problem-solving practice.",
-    points: achievements.map((item) => `${item.title} — ${item.context}`),
-    chips: [],
-  },
-];
-
-/** "Jun 2025 – Aug 2025" → "2025"; "Aug 2023 – May 2027" → "2023 — 2027". */
-function years(period?: string) {
-  if (!period) return "—";
-  const found = Array.from(new Set(period.match(/\d{4}/g) ?? []));
-  return found.join(" — ") || period;
+/** "Jun 2026 – Jul 2026" → { year: "2026", span: "Jun – Jul" }. */
+function railFor(period?: string) {
+  if (!period) return { year: "—", span: "" };
+  const years = Array.from(new Set(period.match(/\d{4}/g) ?? []));
+  const months = period.match(/[A-Z][a-z]{2}/g) ?? [];
+  return { year: years[0] ?? period, span: years.length > 1 ? `– ${years[1]}` : months.join(" – ") };
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
+const listOf = (value: string[] | { todo: string } | undefined) => (value && !isTodo(value) ? value : []);
 
-// Three case studies for the "evidence" section, in archive order.
-const workSlugs = [
-  "secure-ai-banking-gateway",
-  "next-best-offer",
-  "fake-job-posting-prediction",
-];
-const work = workSlugs
-  .map((slug) => projects.find((project) => project.slug === slug))
-  .filter((project) => project !== undefined);
-
-const capabilities = expertise.map((group) => ({
-  ...group,
-  applied: projects
-    .filter((project) =>
-      project.stack.some((tech) => group.items.includes(tech)),
-    )
-    .map((project) => project.title),
-}));
-
-const leetcode = achievements.find(
-  (item) => item.context === "LeetCode" && item.title.includes("+"),
-);
-
-function Arrow({ down }: { down?: boolean }) {
+/** Bold the leading verb of a resume bullet, as in the design. */
+function Point({ text }: { text: string }) {
+  const [first, ...rest] = text.split(" ");
   return (
-    <span className="xl-arw" aria-hidden>
-      {down ? "↓" : "→"}
-    </span>
+    <>
+      <strong>{first}</strong> {rest.join(" ")}
+    </>
+  );
+}
+
+const milestones = [
+  ...leadership.map((item) => ({ title: item.position, meta: item.organization, icon: "lead" as const })),
+  ...achievements.map((item) => ({ title: item.title, meta: item.context, icon: "star" as const })),
+];
+
+const toolkit = resume.skills.filter((group) => ["Languages", "Web & Data", "AI/ML"].includes(group.group));
+
+function Check() {
+  return (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
+      <path d="M4 12.5l5.2 5.2L20 7" />
+    </svg>
   );
 }
 
@@ -150,356 +74,287 @@ export default function ExperiencePage() {
 
   return (
     <ObsidianPage>
-      <div className="xl-root">
-        <ExperienceEffects />
+      <div className="cp-root pj-root ex-root xp-root">
+        <ExperienceEffects prefix="cp" />
 
         {/* ============ HERO ============ */}
-        <section className="xl-hero" aria-labelledby="xl-title">
-          <div className="xl-wrap">
-            <div className="xl-hero-top">
-              <span className="xl-mono xl-accent">
-                Experience // Engineering log
-              </span>
-              <span className="xl-mono">05 // Experience</span>
+        <section className="cp-hero pj-hero" aria-labelledby="xp-title">
+          <div className="cp-wrap">
+            <div className="cp-eyebrow cp-reveal">
+              <span className="cp-dot" aria-hidden />
+              <span>Experience // The road so far</span>
             </div>
 
-            <div className="xl-hero-grid">
+            <div className="pj-hero-top ex-hero-top">
               <div>
-                <p className="xl-mono xl-reveal">
-                  Record of work, study &amp; leadership
-                </p>
-                <h1 id="xl-title" className="xl-reveal xl-d1">
-                  Theory becomes
-                  <br />
-                  engineering{" "}
-                  <span className="xl-thin">under real constraints.</span>
-                </h1>
-                <p className="xl-lede xl-reveal xl-d2">
-                  A log of what I have built, studied and led so far: an AI/ML
-                  internship at Bank Alfalah, freelance full-stack work, a
-                  teaching assistantship, a BS in Artificial Intelligence at
-                  FAST-NUCES, and leadership in AI competitions and societies.
-                  Everything here connects back to working software.
-                </p>
-
-                <div className="xl-actions xl-reveal xl-d3">
-                  <a className="xl-btn xl-btn-solid" href="#log">
-                    Read the log <Arrow />
-                  </a>
-                  <Link className="xl-btn xl-btn-ghost" href="/contact">
-                    <span className="xl-dot" aria-hidden /> Start a conversation
-                  </Link>
-                  <a className="xl-btn xl-btn-ghost" {...resumeLink}>
-                    Download Resume <Arrow down />
-                  </a>
-                </div>
-              </div>
-
-              <aside
-                className="xl-logcard xl-reveal xl-d2"
-                aria-label="Experience log index"
-              >
-                <div className="xl-logcard-head">
-                  <span className="xl-mono">Log index</span>
-                  <span className="xl-mono xl-accent">
-                    {pad(entries.length)} entries
+                <h1 id="xp-title" className="cp-reveal cp-d1">
+                  Learning by{" "}
+                  <span className="cp-underline">
+                    building.
+                    <svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden>
+                      <path d="M3 11 C 78 3, 158 15, 296 6" />
+                    </svg>
                   </span>
-                </div>
-                <ol className="xl-log-index">
-                  {entries.map((entry, index) => (
-                    <li key={entry.id}>
-                      <span className="xl-n">{pad(index + 1)}</span>
-                      <a className="xl-t" href={`#${entry.id}`}>
-                        {entry.title}
-                        <small>{entry.indexNote}</small>
-                      </a>
-                      <span className="xl-y">{years(entry.period)}</span>
-                    </li>
-                  ))}
-                </ol>
-                {profile.availability ? (
-                  <div className="xl-logcard-foot">
-                    <span className="xl-mono">Available for</span>
-                    <span className="xl-mono xl-accent">
-                      {profile.availability}
-                    </span>
-                  </div>
-                ) : null}
-              </aside>
-            </div>
-          </div>
+                  <br />
+                  <span className="cp-hl">Shipping</span> for real.
+                </h1>
 
-          <div className="xl-wrap">
-            <dl className="xl-stats xl-reveal">
-              <div className="xl-stat">
-                <dt className="xl-lbl">
-                  Roles: AI/ML internship, freelance contract and teaching
-                  assistantship.
-                </dt>
-                <dd className="xl-num">{pad(technicalExperience.length)}</dd>
-              </div>
-              <div className="xl-stat">
-                <dt className="xl-lbl">
-                  Leadership roles across AI competitions and student societies.
-                </dt>
-                <dd className="xl-num">{pad(leadership.length)}</dd>
-              </div>
-              <div className="xl-stat">
-                <dt className="xl-lbl">
-                  Projects in the archive across AI, full-stack and backend
-                  engineering.
-                </dt>
-                <dd className="xl-num">{pad(projects.length)}</dd>
-              </div>
-              {leetcode ? (
-                <div className="xl-stat">
-                  <dt className="xl-lbl">
-                    LeetCode problems solved in structured practice.
-                  </dt>
-                  <dd className="xl-num">
-                    {leetcode.title.match(/\d+/)?.[0]}
-                    <span className="xl-u">+</span>
-                  </dd>
+                <div className="cp-actions cp-reveal cp-d2">
+                  <a className="cp-pill cp-pill-dark" href="#timeline">
+                    View The Timeline <span className="cp-arw" aria-hidden>→</span>
+                  </a>
+                  <a className="cp-pill cp-pill-outline" {...resumeLink}>
+                    <span aria-hidden>↓</span> Download Resume
+                  </a>
                 </div>
-              ) : null}
-            </dl>
+              </div>
+
+              <div className="pj-hero-side cp-reveal cp-d2">
+                <p className="cp-lede">
+                  Roles, leadership and the things I learned along the way. Everything here is work
+                  I actually did: the stack, the decisions, and what changed because of them.
+                </p>
+                <dl className="ex-stat-row">
+                  <div className="ex-stat">
+                    <dt className="cp-mono">Roles</dt>
+                    <dd>{pad(technicalExperience.length)}</dd>
+                  </div>
+                  <div className="ex-stat">
+                    <dt className="cp-mono">Leadership</dt>
+                    <dd>{pad(leadership.length)}</dd>
+                  </div>
+                  <div className="ex-stat">
+                    <dt className="cp-mono">Projects</dt>
+                    <dd>{pad(projects.length)}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <div className="pj-stack-visual ex-stack-visual cp-reveal cp-d3" aria-hidden>
+              <div className="cp-tag pj-t1">
+                <span className="cp-dot" /> From architecture to deployment
+              </div>
+              <div className="cp-tag pj-t2">
+                <span className="cp-dot" /> Web · AI · Data
+              </div>
+              <div className="pj-frame pj-f1 ex-frame">
+                <div className="pj-bar">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div className="ex-frame-img">
+                  <Image src={photo("photo-1531482615713-2afd69097998")} alt="" fill sizes="(min-width: 1061px) 640px, 80vw" priority />
+                </div>
+              </div>
+              <div className="pj-frame pj-f2 ex-frame">
+                <div className="pj-bar">
+                  <i />
+                  <i />
+                  <i />
+                </div>
+                <div className="ex-frame-img">
+                  <Image src={photo("photo-1522071820081-009f0129c71c")} alt="" fill sizes="(min-width: 1061px) 560px, 70vw" />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* ============ TIMELINE ============ */}
-        <section className="xl-sec" id="log" aria-labelledby="xl-log-title">
-          <div className="xl-wrap">
-            <div className="xl-sec-head">
-              <div className="xl-side xl-reveal">
-                <div className="xl-rule" />
-                <span className="xl-mono">Section 01</span>
-                <p className="xl-mono xl-side-note">Chronological record</p>
-              </div>
-              <div>
-                <h2 id="xl-log-title" className="xl-reveal">
-                  Roles, leadership,
-                  <br />
-                  and applied practice.
-                </h2>
-                <p className="xl-lede xl-reveal xl-d1">
-                  Each entry is a system in some form: a production service, a
-                  client application, a course, a competition track, or a
-                  division I help run.
-                </p>
-              </div>
+        <section className="pj-block" id="timeline" aria-labelledby="xp-timeline-title">
+          <div className="cp-wrap">
+            <div className="ab-sec-head ex-sec-head cp-reveal">
+              <span className="cp-mono">Timeline // Where I’ve worked</span>
+              <h2 id="xp-timeline-title" className="pj-h2">
+                Roles, work, and <span className="cp-hl">what I learned.</span>
+              </h2>
+              <p className="cp-lede">
+                A straight chronology, most recent first. Each entry covers the work, the outcome,
+                and the tools behind it.
+              </p>
             </div>
 
-            <div className="xl-timeline">
-              <div className="xl-rail" aria-hidden>
-                <i />
-              </div>
-
-              {entries.map((entry, index) => (
-                <article
-                  key={entry.id}
-                  id={entry.id}
-                  className="xl-entry xl-reveal"
-                >
-                  <div className="xl-entry-year">
-                    {entry.period ?? "Dates to be added"}
-                    <br />
-                    {entry.kind}
-                  </div>
-                  <div className="xl-entry-body">
-                    <div className="xl-entry-meta">
-                      <span className={`xl-tag ${entry.hot ? "xl-hot" : ""}`}>
-                        {entry.kind}
-                      </span>
-                      <span className="xl-mono">Entry {pad(index + 1)}</span>
+            <ol className="xp-timeline">
+              {technicalExperience.map((role, index) => {
+                const rail = railFor(role.period);
+                const kind = roleKinds[role.organization] ?? "Role";
+                return (
+                  <li key={role.organization} className="xp-entry cp-reveal">
+                    <div className="xp-rail">
+                      <p className="xp-year">
+                        {rail.year}
+                        <em>{rail.span}</em>
+                      </p>
+                      <span className="xp-dot" aria-hidden />
+                      <span className="xp-rail-line" aria-hidden />
                     </div>
-                    <h3>{entry.title}</h3>
-                    <p className="xl-entry-org">{entry.org}</p>
-                    <p className="xl-desc">{entry.desc}</p>
-                    {entry.points.length ? (
-                      <ul className="xl-points">
-                        {entry.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {entry.chips.length ? (
-                      <ul
-                        className="xl-chips"
-                        aria-label={
-                          entry.kind === "Leadership"
-                            ? "Responsibilities"
-                            : "Technologies and topics"
-                        }
-                      >
-                        {entry.chips.map((chip) => (
-                          <li
-                            key={chip}
-                            translate="no"
-                            className={`xl-chip ${projectStack.has(chip) ? "xl-used" : ""}`}
-                          >
-                            {chip}
+                    <article className="xp-card">
+                      <div className="xp-top">
+                        <div>
+                          <span className="cp-mono">Role // {kind}</span>
+                          <h3>{role.position}</h3>
+                          <p className="xp-org">
+                            {role.organization}
+                            {role.location ? ` · ${role.location}` : ""}
+                          </p>
+                        </div>
+                        <span className={`xp-badge ${index === 0 ? "xp-live" : ""}`}>
+                          {index === 0 ? "Most recent" : role.period}
+                        </span>
+                      </div>
+
+                      <p className="xp-desc">{role.summary}</p>
+
+                      <ul className="xp-points">
+                        {listOf(role.contributions).map((point) => (
+                          <li key={point}>
+                            <Check />
+                            <span>
+                              <Point text={point} />
+                            </span>
                           </li>
                         ))}
                       </ul>
-                    ) : null}
-                  </div>
-                </article>
-              ))}
-            </div>
+
+                      {role.technologies?.length ? (
+                        <ul className="ex-chip-row xp-chips" aria-label="Technologies">
+                          {role.technologies.map((tech) => (
+                            <li key={tech} className="ex-chip" translate="no">
+                              {tech}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </section>
 
-        {/* ============ WHAT I DO ============ */}
-        <section className="xl-sec xl-sec-tint" aria-labelledby="xl-do-title">
-          <div className="xl-wrap">
-            <div className="xl-sec-head">
-              <div className="xl-side xl-reveal">
-                <div className="xl-rule" />
-                <span className="xl-mono">Section 02</span>
-                <p className="xl-mono xl-side-note">Scope of work</p>
-              </div>
-              <div>
-                <h2 id="xl-do-title" className="xl-reveal">
-                  What I actually do
-                  <br />
-                  day to day.
-                </h2>
-                <p className="xl-lede xl-reveal xl-d1">
-                  The same three areas appear in almost every project here: the
-                  model, the product built around it, and the data and
-                  infrastructure underneath.
-                </p>
-              </div>
+        {/* ============ EDUCATION / LEADERSHIP ============ */}
+        <section className="pj-block xp-flush" aria-labelledby="xp-bg-title">
+          <div className="cp-wrap">
+            <div className="ab-sec-head ex-sec-head cp-reveal">
+              <span className="cp-mono">Background // Education &amp; leadership</span>
+              <h2 id="xp-bg-title" className="pj-h2">
+                What I studied, <span className="cp-hl">and what I led.</span>
+              </h2>
             </div>
 
-            <div className="xl-cap-grid xl-reveal">
-              {capabilities.map((cap, index) => (
-                <div key={cap.title} className="xl-cap">
-                  <span className="xl-idx">{pad(index + 1)}</span>
-                  <h3>{cap.title}</h3>
-                  <p>{cap.description}</p>
-                  {cap.applied.length ? (
-                    <div className="xl-applied">
-                      <span>Applied in</span>
-                      <strong>{cap.applied.join(" · ")}</strong>
-                    </div>
-                  ) : null}
+            <div className="xp-grid2">
+              <div className="xp-panel cp-reveal">
+                <div className="xp-panel-head">
+                  <span className="cp-dot" aria-hidden />
+                  <h3>Education</h3>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ============ PRINCIPLES ============ */}
-        <section className="xl-sec" aria-labelledby="xl-how-title">
-          <div className="xl-wrap">
-            <div className="xl-sec-head">
-              <div className="xl-side xl-reveal">
-                <div className="xl-rule" />
-                <span className="xl-mono">Section 03</span>
-                <p className="xl-mono xl-side-note">Working method</p>
-              </div>
-              <div>
-                <h2 id="xl-how-title" className="xl-reveal">
-                  How I work.
-                </h2>
-              </div>
-            </div>
-
-            <div className="xl-principles">
-              {about.philosophy.map((item, index) => (
-                <div
-                  key={item.title}
-                  className={`xl-principle xl-reveal xl-d${index % 4}`}
-                >
-                  <span className="xl-pn">/ {pad(index + 1)}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
+                <div className="xp-edu-item">
+                  <p className="xp-meta">{resume.education.period} · Degree</p>
+                  <h4>{resume.education.degree}</h4>
+                  <p>
+                    {resume.education.school}, {resume.education.location}. Coursework:{" "}
+                    {resume.education.coursework.join(", ")}.
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ============ SELECTED WORK ============ */}
-        <section
-          className="xl-sec xl-sec-ruled"
-          aria-labelledby="xl-work-title"
-        >
-          <div className="xl-wrap">
-            <div className="xl-sec-head">
-              <div className="xl-side xl-reveal">
-                <div className="xl-rule" />
-                <span className="xl-mono">Section 04</span>
-                <p className="xl-mono xl-side-note">Evidence</p>
+                <div className="xp-edu-item">
+                  <p className="xp-meta">Ongoing · Practice</p>
+                  <h4>Continuous improvement</h4>
+                  <p>{about.philosophy[3].text}</p>
+                </div>
               </div>
+
+              <div className="xp-panel cp-reveal cp-d1">
+                <div className="xp-panel-head">
+                  <span className="cp-dot" aria-hidden />
+                  <h3>Leadership &amp; milestones</h3>
+                </div>
+                <ul className="xp-certs">
+                  {milestones.map((item) => (
+                    <li key={`${item.title}-${item.meta}`} className="xp-cert">
+                      <span className="xp-ico" aria-hidden>
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                          {item.icon === "lead" ? (
+                            <>
+                              <circle cx="12" cy="9" r="5.5" />
+                              <path d="M8.2 13.6L6.5 21l5.5-3 5.5 3-1.7-7.4" />
+                            </>
+                          ) : (
+                            <path d="M12 2.5l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6-5.8-3.6-5.8 3.6 1.6-6.6L2.7 9.3l6.7-.6z" />
+                          )}
+                        </svg>
+                      </span>
+                      <div>
+                        <h4>{item.title}</h4>
+                        <p>{item.meta}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="xp-toolkit cp-reveal">
               <div>
-                <h2 id="xl-work-title" className="xl-reveal">
-                  The work behind
-                  <br />
-                  the timeline.
-                </h2>
-                <p className="xl-lede xl-reveal xl-d1">
-                  Three of the {projects.length} systems in the archive. Each
-                  has a case study covering the problem, the architecture and
-                  the engineering decisions.
+                <span className="cp-mono">Toolkit // In practice</span>
+                <h3>The tools behind the timeline.</h3>
+                <p className="cp-lede">
+                  Every entry above leans on the same core toolkit, the one listed on my resume.
                 </p>
+                <div className="cp-actions">
+                  <Link className="cp-pill cp-pill-dark" href="/skills">
+                    See Full Expertise <span className="cp-arw" aria-hidden>→</span>
+                  </Link>
+                  <Link className="cp-pill cp-pill-outline" href="/projects">
+                    Browse Projects
+                  </Link>
+                </div>
               </div>
-            </div>
-
-            <div className="xl-work-grid">
-              {work.map((project, index) => (
-                <Link
-                  key={project.slug}
-                  className={`xl-work xl-reveal xl-d${index}`}
-                  href={`/projects/${project.slug}`}
-                >
-                  <div className="xl-flow" aria-hidden>
-                    {project.caseStudy.architecture.layers
-                      .slice(0, 3)
-                      .map((layer, i) => (
-                        <span key={layer.label}>
-                          {i > 0 ? <i /> : null}
-                          {layer.label}
-                        </span>
+              <div className="xp-toolkit-groups">
+                {toolkit.map((group) => (
+                  <div key={group.group} className="xp-tg">
+                    <span className="cp-mono xp-tg-k">{group.group}</span>
+                    <ul className="ex-chip-row" aria-label={group.group}>
+                      {group.items.slice(0, 7).map((item) => (
+                        <li key={item} className="ex-chip" translate="no">
+                          {item}
+                        </li>
                       ))}
+                    </ul>
                   </div>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                  <span className="xl-go">
-                    Inspect system architecture <Arrow />
-                  </span>
-                </Link>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* ============ CLOSING ============ */}
-        <section className="xl-closing" aria-labelledby="xl-close-title">
-          <div className="xl-wrap">
-            <div className="xl-closing-card">
-              <span className="xl-mono">Section 05 // Closing</span>
-              <h2 id="xl-close-title">
-                The next entry is the one we write together.
-              </h2>
-              <p>{home.cta.description}</p>
-              <div className="xl-actions">
-                <Link className="xl-btn xl-btn-solid" href="/contact">
-                  Start a conversation <Arrow />
+        <section className="cp-closing" aria-labelledby="xp-close-title">
+          <div className="cp-wrap">
+            <div className="cp-closing-card">
+              <span className="cp-mono cp-accent">Next step</span>
+              <h2 id="xp-close-title">Want the same work on your project?</h2>
+              <p>
+                If any of this matches what you’re building, tell me about it. I’ll give you honest
+                thoughts on scope, approach and timelines.
+              </p>
+              <div className="cp-actions">
+                <Link className="cp-pill cp-pill-dark" href="/contact">
+                  Get In Touch <span className="cp-arw" aria-hidden>→</span>
                 </Link>
-                <a className="xl-btn xl-btn-ghost" {...resumeLink}>
-                  Download Resume <Arrow down />
+                <a className="cp-pill cp-pill-outline" {...resumeLink}>
+                  <span aria-hidden>↓</span> Download Resume
                 </a>
               </div>
 
-              <nav className="xl-next-row" aria-label="Reading path">
+              <nav className="cp-next-row" aria-label="Reading path">
                 <Link href="/skills">
-                  <span className="xl-mono">← Previous</span> Explore My
-                  Expertise
+                  <span className="cp-mono">← Previous</span> Explore Expertise
                 </Link>
-                <Link href="/contact">
-                  <span className="xl-mono">Next</span> Get In Touch <Arrow />
+                <Link href="/resume">
+                  <span className="cp-mono">Next</span> View Resume →
                 </Link>
               </nav>
             </div>
