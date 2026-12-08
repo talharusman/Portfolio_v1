@@ -35,33 +35,17 @@ const initials = profile.name
 
 const [heroLabelA, heroLabelB] = home.hero.label.split(" / ");
 
-// Short capability-section copy, in the same order as `expertise` (AI & ML,
-// Full-Stack, Data & Infrastructure). Titles and tech lists stay data-driven;
-// only the label/description strings unique to this page layout live here.
-const capabilityDetails: Omit<EditorialCapability, "title" | "items">[] = [
-  {
-    numberLabel: "01 / AI",
-    icon: "ai",
-    description:
-      "Building, training and evaluating machine learning and deep learning models — then shipping them behind a real interface instead of leaving them in a notebook.",
-  },
-  {
-    numberLabel: "02 / FULL-STACK",
-    icon: "stack",
-    description:
-      "The interfaces, the servers behind them, and the APIs in between — designed as one coherent system rather than three disconnected layers.",
-  },
-  {
-    numberLabel: "03 / DATA",
-    icon: "data",
-    description:
-      "Where the data lives, how it's queried, and how the whole application is packaged, versioned and moved from local to production.",
-  },
+// Number labels and icons for the capability cards, in `expertise` order.
+const capabilityDetails: Pick<EditorialCapability, "numberLabel" | "icon">[] = [
+  { numberLabel: "01 / AI", icon: "ai" },
+  { numberLabel: "02 / FULL-STACK", icon: "stack" },
+  { numberLabel: "03 / DATA", icon: "data" },
 ];
 
 const capabilities: EditorialCapability[] = expertise.map((group, index) => ({
   title: group.title,
   items: group.items,
+  description: group.description,
   ...capabilityDetails[index],
 }));
 

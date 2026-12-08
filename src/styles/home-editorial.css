@@ -1609,3 +1609,125 @@ main h3:not(:where(.he-root *)) {
     opacity: 1;
   }
 }
+
+/* ---------- sitewide footer (owner's Experience page design) ---------- */
+.sf {
+  background: var(--he-ink);
+  color: rgba(251, 246, 238, 0.66);
+  border-top: 1px solid rgba(251, 246, 238, 0.14);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+.sf-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sf-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding: 66px 0 34px;
+}
+.sf ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sf li {
+  margin-bottom: 4px;
+  font-size: 13.6px;
+}
+.sf a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  overflow-wrap: anywhere;
+  transition: color 0.3s;
+}
+.sf a:hover {
+  color: #f08a5d;
+}
+.sf .sf-h {
+  color: var(--he-paper);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+.sf-brand {
+  margin: 0 0 14px;
+  font-family: var(--font-fraunces), serif;
+  font-size: 1.55rem;
+  color: var(--he-paper);
+  letter-spacing: -0.02em;
+}
+.sf-brand em {
+  font-style: normal;
+  color: var(--he-accent);
+}
+.sf-about {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 13.6px;
+  line-height: 1.7;
+}
+.sf-bottom {
+  border-top: 1px solid rgba(251, 246, 238, 0.14);
+  padding: 22px 0 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 246, 238, 0.5);
+}
+.sf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  z-index: 130;
+  transform: translate(-50%, 26px);
+  background: var(--he-ink);
+  color: var(--he-paper);
+  border: 1px solid rgba(251, 246, 238, 0.2);
+  padding: 13px 22px;
+  border-radius: 2px;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.sf-toast.sf-show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.sf-toast:empty {
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 1000px) {
+  .sf-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 680px) {
+  .sf-wrap {
+    padding: 0 20px;
+  }
+  .sf-grid {
+    grid-template-columns: 1fr;
+  }
+}

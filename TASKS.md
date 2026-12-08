@@ -196,3 +196,11 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [ ] Not verified: Safari, Firefox, real phones
 - [ ] `/design-system` page still lists the old token values; `DESIGN_SYSTEM.md` needs rewriting for the single system
 - [ ] Unused code left in place: `MainNav`, `ThemeToggle`, old home sections (`Hero`, `HeroPortrait`, `Capabilities`, `EngineeringOverview`, `FeaturedProjects`, `ProjectPreview`, `HeroSignals`), unused font exports in `src/lib/fonts.ts`
+
+## Experience page "engineering log" + dark sitewide footer (owner-supplied reference)
+- [x] `/experience` rebuilt from the owner's reference layout (hero with log index card, stat strip, timeline with filling rail, scope-of-work grid, working method, three case-study links, dark closing). Every fact comes from `src/data` (experience, resume, about, expertise, projects); the reference's sample bullets, dates and "A.K" branding were not used. It also adds the real roles the reference left out (Bank Alfalah, freelance, TA)
+- [x] Leadership entries show "Dates to be added" (no dates supplied); chips are marked in accent when the technology appears in a project's stack
+- [x] Dark four-column footer on every page (brand, pages, resources, contact; clicking the email copies it with a toast, mailto fallback)
+- [x] Expertise group descriptions moved into `src/data/expertise.ts` (shared by home and Experience)
+- [x] Verified: lint, tsc, build; no horizontal overflow on any page at 320–1440px; screenshots at 1440 and 390
+- [ ] Old `.he-footer` CSS and `ExperienceSections` remain (the latter is still used by `/resume`)

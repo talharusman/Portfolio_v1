@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * Experience page motion: reveal-on-scroll for `.xl-reveal` elements and the
+ * timeline rail that fills as the log is read. Content is visible without
+ * JavaScript; reveals only arm once this runs, and never under reduced motion.
+ */
+export function ExperienceEffects() {
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".xl-root");
+    if (!root) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let io: IntersectionObserver | undefined;
+    if (!reduce && "IntersectionObserver" in window) {
+      root.classList.add("xl-armed");
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("xl-in");
+              io?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -8% 0px" },
+      );
+      root.querySelectorAll(".xl-reveal").forEach((el) => io?.observe(el));
+    }
+
+    const timeline = root.querySelector<HTMLElement>(".xl-timeline");
+    const fill = root.querySelector<HTMLElement>(".xl-rail i");
+    let frame = 0;
+    function updateRail() {
+      frame = 0;
+      if (!timeline || !fill) return;
+      const rect = timeline.getBoundingClientRect();
+      const progress = (window.innerHeight * 0.72 - rect.top) / rect.height;
+      fill.style.height = `${Math.max(0, Math.min(1, progress)) * 100}%`;
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(updateRail);
+    }
+    updateRail();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      io?.disconnect();
+      root.classList.remove("xl-armed");
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return null;
+}

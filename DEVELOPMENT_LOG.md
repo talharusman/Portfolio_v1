@@ -446,3 +446,10 @@ Owner asked for the home page's colors and look on every page, and for every pag
 ### Decisions
 - Dark mode removed: the reference design is light-only, and the owner asked for one theme everywhere.
 - Body text uses Inter everywhere (as on home) rather than a serif.
+
+## Experience page "engineering log" and dark footer (2026-12-08)
+- New: `src/styles/experience-log.css` (`xl-` classes, colors from `--he-*` tokens), `src/components/ExperienceEffects.tsx` (reveal on scroll, armed only when JS runs and motion is allowed; timeline rail fill).
+- Rewritten: `src/app/experience/page.tsx` (server component, all content mapped from data), `src/components/layout/Footer.tsx` (dark footer, `.sf-*` styles appended to `home-editorial.css`).
+- `src/data/expertise.ts`: added `description`; `src/app/page.tsx` reads it instead of keeping its own copy.
+- Decision: the reference's sample content (made-up bullet points, leadership dates, "inter-university" Web Hunt wording, "Status: actively building") was replaced with data from the owner's resume. Real roles the reference omitted were added.
+- Fix: headline max size cut to 4.8rem so "Theory becomes" stays on one line in the 1220px layout.
