@@ -248,3 +248,9 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [ ] Owner: create a MongoDB Atlas database, fill `backend/.env` and the site's `.env.local`, run `npm run content:export` and `npm run seed` (see `backend/README.md`), and host the backend
 - [ ] Not yet editable: design copy kept in page code (page headlines such as "Software that ships.", process steps, Contact FAQ, Expertise services/capabilities); image uploads (images are paths under `public/`)
 - [ ] Unknown project slugs return status 200 with the not-found page (streamed route, status can't change after streaming starts)
+
+## Case study page redesign (owner-supplied reference)
+- [x] `/projects/[slug]` rebuilt from the owner's layout: breadcrumb, hero (title with underline, fact pills, summary, architecture window or project image, floating tags), numbered phases (problem, solution, technical approach with architecture + implementation, challenges, gallery), sticky sidebar (at a glance, stack, links, CTA), results section, closing card with previous/next project
+- [x] All content from each project's data (editable in /admin); the reference's sample project "JazaPay", interview quote, 32%/2 taps/8 businesses/0.9s metrics, timeline and example.com links were not used. Owner-missing details show "To be added"; Visit Site / Source Code appear only when `liveUrl` / `repoUrl` are set
+- [x] Verified: lint, tsc, build; all six case studies at 390 and 1440px (no overflow, floating tags never cover the diagram); no console errors
+- [ ] Owner: fill in the "To be added" parts (why it mattered, alternatives, contribution, challenges, results, learnings) and screenshots, now possible from /admin → Projects
