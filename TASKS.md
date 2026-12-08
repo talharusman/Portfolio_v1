@@ -204,3 +204,10 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] Expertise group descriptions moved into `src/data/expertise.ts` (shared by home and Experience)
 - [x] Verified: lint, tsc, build; no horizontal overflow on any page at 320–1440px; screenshots at 1440 and 390
 - [ ] Old `.he-footer` CSS and `ExperienceSections` remain (the latter is still used by `/resume`)
+
+## Contact page redesign (owner-supplied reference)
+- [x] `/contact` rebuilt from the owner's layout: hero with highlighted headline, direct-channel cards (copy email), response-time and location cards, floating-tag form card, four-step process strip, FAQ (native `<details>`), closing card. Site colors (`--ob-*`), wrapped in `ObsidianPage`
+- [x] Form keeps the real server action: success only when the mail provider accepts; server validation errors shown per field; "not set up yet" notice while `RESEND_API_KEY`/`CONTACT_TO_EMAIL` are missing; honeypot kept. The topic dropdown fills the server's `subject` field
+- [x] Removed from the reference: the fake timed "Message sent" toast, `/privacy` links (no such page), placeholder `example.com` email, "Remote friendly" tag and "available worldwide" line
+- [ ] Owner to confirm the FAQ answers. I rewrote two of them to avoid claims I couldn't verify: the reference's "2–4 weeks / 6–10 weeks" timelines and "I regularly work with international teams"
+- [x] Verified: lint, tsc, build; no overflow 320–1440px; contact cards never clipped (two-line wrap only at 320px); floating tags never cover form controls

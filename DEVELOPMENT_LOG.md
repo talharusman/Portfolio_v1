@@ -454,3 +454,8 @@ Owner asked for the home page's colors and look on every page, and for every pag
 - Decision: the reference's sample content (made-up bullet points, leadership dates, "inter-university" Web Hunt wording, "Status: actively building") was replaced with data from the owner's resume. Real roles the reference omitted were added.
 - Fix: headline max size cut to 4.8rem so "Theory becomes" stays on one line in the 1220px layout.
 - Follow-up (owner request): Experience page colors aligned with About/Projects/Expertise. `xl-*` tokens now read the shared `--ob-*` tokens; page wrapped in `ObsidianPage` (same grid background and glow); cards on `--ob-surface` with `--ob-card-shadow`; primary buttons and headline highlight in the accent; the dark closing section became a light card like the other pages' closing banner. Verified: build, no overflow 320–1440px, screenshot at 1440.
+
+## Contact page redesign (2026-12-08)
+- New: `src/styles/contact-page.css` (`cp-`), `src/components/ContactCopyButton.tsx`. Rewritten: `src/app/contact/page.tsx`, `src/components/ContactForm.tsx` (same `submitContact` action and states, new markup). `ExperienceEffects` now takes a `prefix` so Contact reuses it.
+- Decisions: primary buttons use the accent (as on About/Projects/Experience); the closing section is a light card, not the reference's dark block, so it matches the other pages; FAQ uses `<details name>` so only one item is open at a time with no JavaScript.
+- Fixes during verification: the floating location tag covered the form notice (moved below the card); on phones the email card's Copy button overlapped the address (it now sits on its own row); at 320px the top tags collided (second tag hidden below 360px).
