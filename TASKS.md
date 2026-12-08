@@ -237,3 +237,14 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] Real content only: the reference's "Two years of building / 2+ years / 8+ projects", invented 2023–2025 roles, BS Computer Science 2021–2025, Coursera/Meta certificates, open-source contributions and CI/CD were replaced with the resume's three roles (Bank Alfalah, Freelance, FAST-NUCES TA), the BS AI (Aug 2023 – May 2027), leadership and achievements. Headline changed to "Learning by building. Shipping for real."; first card says "Most recent" (not "Currently here": the internship ended Jul 2026)
 - [x] Verified: lint, tsc, build; no overflow 320–1920px; screenshots at 1440 and 390
 - [ ] `src/styles/experience-log.css` (the previous version) is no longer imported
+
+## Admin panel + MongoDB backend (owner request)
+- [x] Separate `backend/` project (Express 5, TypeScript, Mongoose, zod): sections and projects in MongoDB, strict validation mirroring `src/data`, single admin login (bcrypt hash + JWT, rate-limited), CORS to the site, helmet, on-demand site refresh after every save
+- [x] Site reads all content through `getSiteContent()` (`src/lib/content.ts`, `"use cache"` + `cacheTag("content")`); falls back to `src/data` when the backend is unset or down (fallback cached only briefly, so edits come back within a minute). `/api/revalidate` refreshes the site (secret header)
+- [x] Every page, the layout (header, footer, metadata), sitemap and OG image read live content; the home headline now comes from `home.hero.headline`
+- [x] Admin panel at `/admin` (noindex, hidden from robots): sign in, edit every section with generated forms (lists add/remove/reorder, optional fields, "To be added" placeholders), create/edit/delete/reorder projects, field-level error messages, saved/refresh status
+- [x] Projects added after the build render on first request (case study behind Suspense; header/footer URL reads moved behind Suspense)
+- [x] Verified: backend smoke test (26 checks, in-memory MongoDB 6.0); browser end-to-end (10 checks: login, wrong password, edit headline → live site, invalid email rejected, create project → its page and the Projects list); backend-down fallback and automatic recovery (~60 s); static build without a backend; lint, tsc, build; no overflow on any page
+- [ ] Owner: create a MongoDB Atlas database, fill `backend/.env` and the site's `.env.local`, run `npm run content:export` and `npm run seed` (see `backend/README.md`), and host the backend
+- [ ] Not yet editable: design copy kept in page code (page headlines such as "Software that ships.", process steps, Contact FAQ, Expertise services/capabilities); image uploads (images are paths under `public/`)
+- [ ] Unknown project slugs return status 200 with the not-found page (streamed route, status can't change after streaming starts)

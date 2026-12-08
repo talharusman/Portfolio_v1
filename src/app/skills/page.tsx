@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExperienceEffects } from "@/components/ExperienceEffects";
 import { ObsidianPage } from "@/components/ObsidianPage";
-import { projects } from "@/data/projects";
-import { resume } from "@/data/resume";
-import { skillDomains } from "@/data/skills";
+import { getSiteContent } from "@/lib/content";
 import { resumePdfAvailable } from "@/sections/ResumeSections";
 import "@/styles/contact-page.css";
 import "@/styles/about-page.css";
@@ -20,8 +18,6 @@ export const metadata: Metadata = {
 
 // Decorative photography from the owner-supplied design (Unsplash).
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
-
-const technologyCount = new Set(skillDomains.flatMap((d) => d.skills.map((s) => s.name))).size;
 
 // Every chip below is a technology from the owner's resume or skills data.
 const services = [
@@ -141,25 +137,6 @@ const capabilities = [
   },
 ];
 
-const skillGroup = (name: string) => resume.skills.find((g) => g.group === name)?.items ?? [];
-const stack = [
-  {
-    title: "Frontend",
-    text: "Interfaces that feel quick and stay maintainable as the product grows.",
-    chips: ["Next.js", "React", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS"],
-  },
-  {
-    title: "Backend & Data",
-    text: "Services, schemas and APIs built to be understood by the next developer.",
-    chips: ["Python", "FastAPI", "Node.js", "Express.js", "PostgreSQL", "MySQL", "MongoDB", "SQL"],
-  },
-  {
-    title: "AI / ML & Tools",
-    text: "Modelling, serving and the tooling that keeps it all running.",
-    chips: [...skillGroup("AI/ML").slice(0, 6), "Docker", "Git"],
-  },
-];
-
 const approach = [
   "Clarify the problem before choosing a stack",
   "Ship thin, working slices early",
@@ -175,8 +152,30 @@ function Check() {
   );
 }
 
-export default function ExpertisePage() {
-  const pdf = resumePdfAvailable();
+export default async function ExpertisePage() {
+  const { projects, resume, skills: skillDomains } = await getSiteContent();
+
+  const skillGroup = (name: string) => resume.skills.find((g) => g.group === name)?.items ?? [];
+  const stack = [
+    {
+      title: "Frontend",
+      text: "Interfaces that feel quick and stay maintainable as the product grows.",
+      chips: ["Next.js", "React", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS"],
+    },
+    {
+      title: "Backend & Data",
+      text: "Services, schemas and APIs built to be understood by the next developer.",
+      chips: ["Python", "FastAPI", "Node.js", "Express.js", "PostgreSQL", "MySQL", "MongoDB", "SQL"],
+    },
+    {
+      title: "AI / ML & Tools",
+      text: "Modelling, serving and the tooling that keeps it all running.",
+      chips: [...skillGroup("AI/ML").slice(0, 6), "Docker", "Git"],
+    },
+  ];
+  const technologyCount = new Set(skillDomains.flatMap((d) => d.skills.map((s) => s.name))).size;
+
+  const pdf = resumePdfAvailable(resume.file.publicPath);
   const resumeLink = pdf
     ? { href: resume.file.publicPath, download: resume.file.downloadName }
     : { href: "/resume" };

@@ -1,13 +1,15 @@
 import { ImageResponse } from "next/og";
-import { profile } from "@/data/profile";
+import { profile as defaultProfile } from "@/data/profile";
+import { getSiteContent } from "@/lib/content";
 
 // Social-share card, generated at build time from the owner's name and role,
 // using the portfolio palette (light theme).
-export const alt = `${profile.name}: ${profile.role}`;
+export const alt = `${defaultProfile.name}: ${defaultProfile.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const { profile } = await getSiteContent();
   return new ImageResponse(
     (
       <div

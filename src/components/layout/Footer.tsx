@@ -1,20 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { navigation } from "@/data/navigation";
-import { profile } from "@/data/profile";
+import type { SiteContent } from "@/data/site-content";
 
 const noopSubscribe = () => () => {};
 
-const initials = profile.name
-  .split(" ")
-  .map((part) => part[0])
-  .join("");
-
-const pageLinks = navigation.filter((item) =>
-  ["/", "/about", "/projects", "/skills", "/experience"].includes(item.href),
-);
 
 const resourceLinks = [
   { label: "Download Resume", href: "/resume" },
@@ -27,7 +19,26 @@ const resourceLinks = [
  * Styles: `.sf-*` in src/styles/home-editorial.css. Clicking the email copies
  * it (with a toast); the mailto link still works if copying is unavailable.
  */
-export function Footer() {
+type FooterProps = Pick<SiteContent, "navigation" | "profile">;
+
+/** Reads the current URL (needs a Suspense boundary, see layout.tsx). */
+export function Footer(props: FooterProps) {
+  return <FooterView {...props} pathname={usePathname()} />;
+}
+
+export function FooterView({
+  navigation,
+  profile,
+  pathname: currentPath,
+}: FooterProps & { pathname: string | null }) {
+  const pathname = currentPath ?? "";
+  const initials = profile.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
+  const pageLinks = navigation.filter((item) =>
+    ["/", "/about", "/projects", "/skills", "/experience"].includes(item.href),
+  );
   // Client-only: Next 16 prerendering rejects Date() in server-rendered output.
   const year = useSyncExternalStore(
     noopSubscribe,
@@ -50,6 +61,8 @@ export function Footer() {
       window.location.href = `mailto:${profile.email}`;
     }
   }
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <footer className="sf">

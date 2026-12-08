@@ -474,3 +474,10 @@ Owner asked for the home page's colors and look on every page, and for every pag
 
 ## Experience page redesign v2 (2026-12-08)
 - New `src/styles/experience-page.css` (`xp-`); rewritten `src/app/experience/page.tsx`, reusing the cp/ab/pj/ex shared styles and the `ExperienceEffects` reveal (timeline dots turn accent as entries reveal).
+
+## Admin panel and MongoDB backend (2026-12-08)
+- Owner decisions: Node.js + Express backend in its own folder; everything on the site editable; one admin account.
+- New: `backend/` (see backend/README.md), `src/data/site-content.ts`, `scripts/export-content.ts` (`npm run content:export`), `src/lib/content.ts`, `src/app/api/revalidate/route.ts`, `src/app/admin/page.tsx`, `src/components/admin/*`, `src/styles/admin.css`.
+- Refactored to props/live content: layout (generateMetadata), Header/Footer (split into URL-reading wrapper + view, wrapped in Suspense), all pages, Resume/Experience sections, CaseStudyNav, ContactFormSection, sitemap, OG image. `tsconfig.json` and `eslint.config.mjs` exclude `backend/`.
+- Errors and fixes: mongodb-memory-server's default MongoDB 7/8 binary needs a newer VC++ runtime than this machine has (exit 0xC0000139), so tests pin MongoDB 6.0.19; Express 5 `req.params` typed as `string | string[]`; React `set-state-in-effect` lint in the admin shell; new projects returned 500 (`NEXT_STATIC_GEN_BAILOUT`) because the case-study page and `usePathname()` in the header/footer read URL data outside Suspense, which also blanked existing case studies until both were moved behind Suspense; the fallback content was cached for days after a backend outage (now short-lived).
+- Decisions: Bearer token in sessionStorage (single admin, CORS-restricted API) rather than cross-site cookies; strict schemas, so a misspelled field is rejected instead of silently dropped; the seed never overwrites existing edits unless `--force`.

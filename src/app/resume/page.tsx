@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PlaceholderNote } from "@/components/ui/PlaceholderNote";
-import { resume } from "@/data/resume";
+import { getSiteContent } from "@/lib/content";
 import {
   Achievements,
   LeadershipActivities,
@@ -25,8 +25,9 @@ export const metadata: Metadata = {
     "Resume of Talha Rusman: education, technical skills, projects, experience, leadership and achievements.",
 };
 
-export default function ResumePage() {
-  const available = resumePdfAvailable();
+export default async function ResumePage() {
+  const { resume, experience } = await getSiteContent();
+  const available = resumePdfAvailable(resume.file.publicPath);
 
   return (
     <>
@@ -53,14 +54,14 @@ export default function ResumePage() {
         )}
       </Container>
 
-      <ResumeIntroduction />
-      <ResumeEducation />
-      <ResumeSkills />
-      <ResumeProjects />
-      <TechnicalExperience />
-      <LeadershipActivities />
-      <Achievements />
-      <ResumePreview available={available} />
+      <ResumeIntroduction resume={resume} />
+      <ResumeEducation resume={resume} />
+      <ResumeSkills resume={resume} />
+      <ResumeProjects resume={resume} />
+      <TechnicalExperience technicalExperience={experience.technicalExperience} />
+      <LeadershipActivities leadership={experience.leadership} />
+      <Achievements achievements={experience.achievements} />
+      <ResumePreview available={available} resume={resume} />
     </>
   );
 }

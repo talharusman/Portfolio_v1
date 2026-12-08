@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { getAdjacentProjects } from "@/data/projects";
+import type { Project } from "@/data/projects";
 
 const linkClass = "group block min-h-11 py-2 transition-colors hover:text-accent";
 
 /** I. Navigation: previous project, back to all projects, next project. */
-export function CaseStudyNav({ slug }: { slug: string }) {
-  const { previous, next } = getAdjacentProjects(slug);
+export function CaseStudyNav({ previous, next }: { previous: Project; next: Project }) {
 
   return (
     <nav aria-label="Project navigation" className="border-t border-rule">

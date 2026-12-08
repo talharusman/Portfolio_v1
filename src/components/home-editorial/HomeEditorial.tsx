@@ -22,6 +22,8 @@ type Props = {
   tagline: string;
   heroLabelA: string;
   heroLabelB: string;
+  /** Hero headline (home.hero.headline); laid out in up to three lines. */
+  headline: string;
   heroText: string;
   portraitSrc: string;
   portraitAlt: string;
@@ -120,6 +122,28 @@ function CopyEmailChip({ email }: { email: string }) {
  * than duplicated per section. All copy and links come from props (real data,
  * no placeholders).
  */
+type HeadlineLine = { text: string; em?: string; swash?: boolean };
+
+/**
+ * Splits the headline into the design's three lines: the opening words, a
+ * middle line whose first word is italic, and the last two words underlined.
+ * "I build intelligent software that solves real problems." keeps the
+ * original layout exactly; any edited headline follows the same rhythm.
+ */
+function headlineLines(headline: string): HeadlineLine[] {
+  const words = headline.trim().split(/\s+/);
+  if (words.length < 5) return [{ text: words.join(" ") }];
+  const lastTwo = words.slice(-2).join(" ");
+  const rest = words.slice(0, -2);
+  const firstCount = Math.ceil(rest.length / 2);
+  const middle = rest.slice(firstCount);
+  return [
+    { text: rest.slice(0, firstCount).join(" ") },
+    { em: middle[0], text: middle.slice(1).join(" ") },
+    { text: lastTwo, swash: true },
+  ];
+}
+
 export function HomeEditorial(props: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
@@ -227,24 +251,26 @@ export function HomeEditorial(props: Props) {
               </div>
 
               <h1 className="he-hero__title">
-                <span className="he-line">
-                  <span style={{ ["--he-d" as string]: "140ms" }}>I build intelligent</span>
-                </span>
-                <span className="he-line">
-                  <span style={{ ["--he-d" as string]: "260ms" }}>
-                    <em>software</em> that solves
-                  </span>
-                </span>
-                <span className="he-line">
-                  <span style={{ ["--he-d" as string]: "380ms" }}>
-                    <span className="he-swash">
-                      real problems.
-                      <svg viewBox="0 0 400 20" preserveAspectRatio="none">
-                        <path d="M6 13 C 88 4, 168 18, 252 9 S 372 5, 394 11" />
-                      </svg>
+                {headlineLines(props.headline).map((line, index) => (
+                  <span key={index} className="he-line">
+                    <span style={{ ["--he-d" as string]: `${140 + index * 120}ms` }}>
+                      {line.swash ? (
+                        <span className="he-swash">
+                          {line.text}
+                          <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden>
+                            <path d="M6 13 C 88 4, 168 18, 252 9 S 372 5, 394 11" />
+                          </svg>
+                        </span>
+                      ) : line.em ? (
+                        <>
+                          <em>{line.em}</em> {line.text}
+                        </>
+                      ) : (
+                        line.text
+                      )}
                     </span>
                   </span>
-                </span>
+                ))}
               </h1>
 
               <p className="he-hero__text" data-he-reveal style={{ ["--he-d" as string]: "560ms" }}>

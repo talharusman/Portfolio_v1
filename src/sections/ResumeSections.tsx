@@ -7,13 +7,16 @@ import { Section } from "@/components/ui/Section";
 import { SpecList } from "@/components/ui/SpecList";
 import { TagList } from "@/components/ui/Tag";
 import { TextLink } from "@/components/ui/TextLink";
-import { resume } from "@/data/resume";
+import { resume as defaultResume } from "@/data/resume";
+import type { SiteContent } from "@/data/site-content";
+
+type Resume = SiteContent["resume"];
 
 /** True when the real PDF has been placed in public/. Nothing links to a missing file. */
-export const resumePdfAvailable = () =>
-  existsSync(path.join(process.cwd(), "public", resume.file.publicPath));
+export const resumePdfAvailable = (publicPath: string = defaultResume.file.publicPath) =>
+  existsSync(path.join(process.cwd(), "public", publicPath));
 
-export function ResumeIntroduction() {
+export function ResumeIntroduction({ resume }: { resume: Resume }) {
   return (
     <Section id="introduction" title="Professional introduction">
       <Prose>
@@ -23,7 +26,7 @@ export function ResumeIntroduction() {
   );
 }
 
-export function ResumeEducation() {
+export function ResumeEducation({ resume }: { resume: Resume }) {
   const { education } = resume;
 
   return (
@@ -52,7 +55,7 @@ export function ResumeEducation() {
   );
 }
 
-export function ResumeSkills() {
+export function ResumeSkills({ resume }: { resume: Resume }) {
   return (
     <Section id="skills" title="Technical skills">
       <SpecList
@@ -65,7 +68,7 @@ export function ResumeSkills() {
   );
 }
 
-export function ResumeProjects() {
+export function ResumeProjects({ resume }: { resume: Resume }) {
   return (
     <Section id="projects" title="Projects">
       <ol className="border-b border-rule">
@@ -87,7 +90,7 @@ export function ResumeProjects() {
                   <li key={bullet}>{bullet}</li>
                 ))}
               </ul>
-              {"caseStudySlug" in project ? (
+              {"caseStudySlug" in project && project.caseStudySlug ? (
                 <TextLink
                   href={`/projects/${project.caseStudySlug}`}
                   className="inline-flex min-h-11 items-center gap-2"
@@ -105,7 +108,7 @@ export function ResumeProjects() {
 }
 
 /** Document-style frame around the real PDF; a labeled placeholder until the file exists. */
-export function ResumePreview({ available }: { available: boolean }) {
+export function ResumePreview({ available, resume }: { available: boolean; resume: Resume }) {
   const { publicPath, downloadName } = resume.file;
 
   return (

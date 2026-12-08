@@ -34,6 +34,7 @@ There is no test runner. Use npm only. Do not run `git init` unless asked.
 - Import alias: `@/*` maps to `src/*`.
 - Components and tokens are documented in `DESIGN_SYSTEM.md`. Fonts are in `src/lib/fonts.ts`; the pre-paint theme script is in `src/lib/theme.ts`.
 - Pages: `/`, `/about`, `/projects`, `/projects/[slug]`, `/skills`, `/experience`, `/resume`, `/contact`.
+- Content is editable through `/admin` and a separate backend in `backend/` (Express + MongoDB, own `package.json`, see `backend/README.md`). Pages read content with `await getSiteContent()` (`src/lib/content.ts`); `src/data` holds the defaults, used when the backend is unset or down and exported as the seed (`npm run content:export`). When a data shape changes, update both `src/data` and `backend/src/schemas.ts`.
 
 ## Rules
 

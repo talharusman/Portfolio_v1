@@ -4,8 +4,7 @@ import { ExperienceEffects } from "@/components/ExperienceEffects";
 import { ObsidianPage } from "@/components/ObsidianPage";
 import { ProjectFlowShot } from "@/components/ProjectFlowShot";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
-import { getProject, projects } from "@/data/projects";
-import { resume } from "@/data/resume";
+import { findProject, getSiteContent } from "@/lib/content";
 import { resumePdfAvailable } from "@/sections/ResumeSections";
 import "@/styles/contact-page.css";
 import "@/styles/about-page.css";
@@ -17,18 +16,12 @@ export const metadata: Metadata = {
     "Selected work: full-stack applications, AI-powered systems and machine learning projects, from architecture to deployment.",
 };
 
-const featured = getProject("secure-ai-banking-gateway") ?? projects[0];
-const heroA = getProject("next-best-offer") ?? projects[1];
-const heroB = getProject("fake-job-posting-prediction") ?? projects[2];
-
 // Figures from the owner's resume (Bank Alfalah internship, data/experience.ts).
 const featuredMetrics = [
   { value: "5,000", unit: "", label: "Training examples" },
   { value: "0.1885", unit: "", label: "Eval loss" },
   { value: "1.2074", unit: "", label: "Perplexity" },
 ];
-
-const disciplines = Array.from(new Set(projects.flatMap((p) => p.disciplines)));
 
 const steps = [
   {
@@ -45,8 +38,17 @@ const steps = [
   },
 ];
 
-export default function ProjectsPage() {
-  const pdf = resumePdfAvailable();
+export default async function ProjectsPage() {
+  const content = await getSiteContent();
+  const { projects, resume } = content;
+  const getProject = (slug: string) => findProject(content, slug);
+  const disciplines = Array.from(new Set(projects.flatMap((p) => p.disciplines)));
+
+  const featured = getProject("secure-ai-banking-gateway") ?? projects[0];
+  const heroA = getProject("next-best-offer") ?? projects[1];
+  const heroB = getProject("fake-job-posting-prediction") ?? projects[2];
+
+  const pdf = resumePdfAvailable(resume.file.publicPath);
   const resumeLink = pdf
     ? { href: resume.file.publicPath, download: resume.file.downloadName }
     : { href: "/resume" };

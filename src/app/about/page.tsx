@@ -3,57 +3,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExperienceEffects } from "@/components/ExperienceEffects";
 import { ObsidianPage } from "@/components/ObsidianPage";
-import { about } from "@/data/about";
-import { achievements, technicalExperience } from "@/data/experience";
-import { home } from "@/data/home";
-import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
-import { resume } from "@/data/resume";
-import { skillDomains } from "@/data/skills";
+import { getSiteContent } from "@/lib/content";
 import { resumePdfAvailable } from "@/sections/ResumeSections";
 import "@/styles/contact-page.css";
 import "@/styles/about-page.css";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: about.hero.intro,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { about } = await getSiteContent();
+  return { title: "About", description: about.hero.intro };
+}
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const initials = profile.name
-  .split(" ")
-  .map((part) => part[0])
-  .join("");
-
-const technologyCount = new Set(skillDomains.flatMap((domain) => domain.skills.map((s) => s.name))).size;
-const leetcode = achievements.find((item) => item.context === "LeetCode" && item.title.includes("+"));
-const [latestRole] = technicalExperience;
-
-// Journey: real dated entries, oldest first (resume is the source).
-const journey = [
-  {
-    chip: resume.education.period.match(/\d{4}/)?.[0] ?? "",
-    label: "Where it started",
-    title: resume.education.degree,
-    text: `${resume.education.school}, ${resume.education.location}. ${about.background.paragraphs[1]}`,
-    meta: resume.education.coursework.slice(0, 4),
-  },
-  ...[...technicalExperience].reverse().map((role) => ({
-    chip: role.period?.match(/\d{4}/)?.[0] ?? "",
-    label: role.organization,
-    title: role.position,
-    text: role.summary,
-    meta: (role.technologies ?? []).slice(0, 5),
-  })),
-  {
-    chip: "Now",
-    label: "Current focus",
-    title: "Intelligent products, built properly",
-    text: home.hero.description,
-    meta: ["AI engineering", "Full-stack development"],
-  },
-];
-
 const values = [
   {
     icon: (
@@ -101,8 +61,45 @@ function Tick() {
   );
 }
 
-export default function AboutPage() {
-  const pdf = resumePdfAvailable();
+export default async function AboutPage() {
+  const { about, experience, home, profile, projects, resume, skills: skillDomains } = await getSiteContent();
+  const { achievements, technicalExperience } = experience;
+
+  const initials = profile.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
+
+  const technologyCount = new Set(skillDomains.flatMap((domain) => domain.skills.map((s) => s.name))).size;
+  const leetcode = achievements.find((item) => item.context === "LeetCode" && item.title.includes("+"));
+  const [latestRole] = technicalExperience;
+
+  // Journey: real dated entries, oldest first (resume is the source).
+  const journey = [
+    {
+      chip: resume.education.period.match(/\d{4}/)?.[0] ?? "",
+      label: "Where it started",
+      title: resume.education.degree,
+      text: `${resume.education.school}, ${resume.education.location}. ${about.background.paragraphs[1]}`,
+      meta: resume.education.coursework.slice(0, 4),
+    },
+    ...[...technicalExperience].reverse().map((role) => ({
+      chip: role.period?.match(/\d{4}/)?.[0] ?? "",
+      label: role.organization,
+      title: role.position,
+      text: role.summary,
+      meta: (role.technologies ?? []).slice(0, 5),
+    })),
+    {
+      chip: "Now",
+      label: "Current focus",
+      title: "Intelligent products, built properly",
+      text: home.hero.description,
+      meta: ["AI engineering", "Full-stack development"],
+    },
+  ];
+
+  const pdf = resumePdfAvailable(resume.file.publicPath);
   const resumeLink = pdf
     ? { href: resume.file.publicPath, download: resume.file.downloadName }
     : { href: "/resume" };

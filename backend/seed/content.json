@@ -1,0 +1,1583 @@
+{
+  "profile": {
+    "name": "Talha Rusman",
+    "role": "Full-Stack Developer | AI Engineer",
+    "education": "BS Artificial Intelligence, FAST-NUCES, Karachi",
+    "location": "Karachi, Pakistan",
+    "email": "talharusman2004@gmail.com",
+    "availability": "Opportunities & collaboration",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/talharusman/"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://github.com/talharusman"
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "label": "Full-Stack Developer / AI Engineer",
+      "headline": "I build intelligent software that solves real problems.",
+      "description": "I work across full-stack engineering and artificial intelligence — designing scalable applications, intelligent systems, and practical AI-powered products from architecture to deployment."
+    },
+    "overview": [
+      "Full-Stack Development",
+      "AI / Machine Learning",
+      "Backend Engineering",
+      "Intelligent Applications"
+    ],
+    "cta": {
+      "headline": "Have a challenging idea? Let’s build it.",
+      "description": "Whether it’s an intelligent application, a scalable backend, or an AI-powered product, I’m interested in building meaningful software."
+    }
+  },
+  "about": {
+    "hero": {
+      "label": "About me // Engineering mindset",
+      "headline": "Engineering is more than writing code. It’s about solving the right problems.",
+      "intro": "I’m a Full-Stack Developer and AI Engineer interested in building complete software systems that combine intelligent models, reliable backend infrastructure, and thoughtful user experiences."
+    },
+    "background": {
+      "paragraphs": [
+        "I’m studying Artificial Intelligence at FAST-NUCES in Karachi, working toward a BS in Artificial Intelligence.",
+        "The degree is where my two interests meet: building machine learning systems, and building the software around them. I’m drawn to AI engineering and full-stack development in equal measure, and the projects in this portfolio sit across both."
+      ],
+      "facts": [
+        {
+          "term": "Degree",
+          "detail": "BS Artificial Intelligence"
+        },
+        {
+          "term": "University",
+          "detail": "FAST-NUCES, Karachi"
+        },
+        {
+          "term": "Focus",
+          "detail": "AI engineering and full-stack development"
+        }
+      ]
+    },
+    "philosophy": [
+      {
+        "title": "Build with purpose",
+        "text": "I focus on building software that solves real problems rather than creating technology without practical value."
+      },
+      {
+        "title": "Understand the system",
+        "text": "I believe in understanding architecture, data flow, APIs, infrastructure, and how different components work together."
+      },
+      {
+        "title": "Make AI practical",
+        "text": "I focus on implementing AI and machine learning in useful applications rather than treating models as isolated experiments."
+      },
+      {
+        "title": "Continuous improvement",
+        "text": "I continuously improve my engineering skills through experimentation, development, and problem-solving."
+      }
+    ],
+    "interests": [
+      "Artificial Intelligence",
+      "Applied Machine Learning",
+      "Deep Learning",
+      "Backend Architecture",
+      "Full-Stack Product Development",
+      "Computer Vision",
+      "Intelligent Automation"
+    ],
+    "beyond": [
+      {
+        "kind": "Leadership",
+        "title": "Head of AI Module",
+        "context": "PROCOM’26 AI Grand Prix"
+      },
+      {
+        "kind": "Leadership",
+        "title": "AI Division Leadership",
+        "context": "Robotics and Automation Society"
+      },
+      {
+        "kind": "Achievement",
+        "title": "Second Place",
+        "context": "Web Hunt"
+      },
+      {
+        "kind": "Practice",
+        "title": "Competitive programming and problem-solving",
+        "context": "400+ LeetCode problems solved"
+      }
+    ]
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "label": "Expertise",
+      "href": "/skills"
+    },
+    {
+      "label": "Experience",
+      "href": "/experience"
+    },
+    {
+      "label": "Resume",
+      "href": "/resume"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "resume": {
+    "file": {
+      "publicPath": "/resume/resume.pdf",
+      "downloadName": "Talha-Rusman-Resume.pdf"
+    },
+    "summary": "Full-Stack AI Engineer and final-year BS Artificial Intelligence student building LLM, NLP, and computer vision systems with production-style APIs and web applications. Fine-tuned Qwen 2.5 with LoRA and deployed a FastAPI banking gateway at Bank Alfalah; delivered 3 production-ready Next.js applications with REST APIs, Stripe, and OAuth 2.0.",
+    "education": {
+      "degree": "Bachelor of Science in Artificial Intelligence",
+      "school": "FAST National University of Computer and Emerging Sciences (NUCES)",
+      "location": "Karachi, Pakistan",
+      "period": "Aug 2023 – May 2027",
+      "coursework": [
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Data Structures & Algorithms",
+        "Database Systems",
+        "Operating Systems",
+        "Software Engineering"
+      ]
+    },
+    "skills": [
+      {
+        "group": "Languages",
+        "items": [
+          "Python",
+          "C/C++",
+          "JavaScript (ES6+)",
+          "TypeScript",
+          "SQL"
+        ]
+      },
+      {
+        "group": "AI/ML",
+        "items": [
+          "PyTorch",
+          "TensorFlow",
+          "Scikit-Learn",
+          "Transformers",
+          "LoRA",
+          "RAG",
+          "OpenCV",
+          "MediaPipe",
+          "llama.cpp"
+        ]
+      },
+      {
+        "group": "Web & Data",
+        "items": [
+          "React",
+          "Next.js",
+          "FastAPI",
+          "Node.js",
+          "Express.js",
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Supabase"
+        ]
+      },
+      {
+        "group": "Tools",
+        "items": [
+          "Docker",
+          "Git",
+          "Linux",
+          "Vercel",
+          "Stripe",
+          "Postman",
+          "Jupyter",
+          "Pandas",
+          "NumPy",
+          "Prisma ORM"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "title": "AI Grand Prix Competition Platform",
+        "period": "Dec 2025",
+        "stack": [
+          "Next.js",
+          "FastAPI",
+          "PostgreSQL",
+          "WebSockets",
+          "JWT"
+        ],
+        "bullets": [
+          "Architected a full-stack platform for 50+ participants; automated code evaluation reduced manual scoring by 80%, with a real-time WebSocket leaderboard at sub-100ms latency.",
+          "Designed a normalized PostgreSQL schema, role-based JWT authentication, and responsive dashboards for 3 user types: admin, judge, and participant."
+        ]
+      },
+      {
+        "title": "ZeroController: Real-Time Body-Controlled 2D Fighting Game",
+        "period": "May 2026",
+        "stack": [
+          "PyTorch",
+          "MediaPipe",
+          "OpenCV",
+          "ST-GCN"
+        ],
+        "bullets": [
+          "Built a webcam-controlled fighting game with MediaPipe 33-joint pose extraction and a custom ST-GCN recognizing 9 combat actions at ≤35ms CPU inference and 30 FPS.",
+          "Collected and labeled 631 skeleton sequences; engineered hip-centering, normalization, velocity features, augmentation, frame smoothing, and confidence thresholds for stable command dispatch."
+        ]
+      },
+      {
+        "title": "Fake Job Posting Detection System",
+        "period": "Dec 2025",
+        "stack": [
+          "Python",
+          "Flask",
+          "React.js",
+          "Scikit-Learn",
+          "TF-IDF",
+          "SMOTE"
+        ],
+        "bullets": [
+          "Built a Flask REST API and React.js frontend for real-time job classification at sub-200ms inference.",
+          "Selected a TF-IDF + SMOTE model through cross-validation, achieving 94% accuracy on 18K+ job listings."
+        ],
+        "caseStudySlug": "fake-job-posting-prediction"
+      },
+      {
+        "title": "Hospital Management System",
+        "period": "Nov 2025",
+        "stack": [
+          "Next.js",
+          "Node.js",
+          "Express.js",
+          "MySQL",
+          "JWT",
+          "RBAC"
+        ],
+        "bullets": [
+          "Built 5 JWT-secured portals for Admin, Doctor, Staff, Lab, and Pharmacy, supporting 100+ concurrent sessions.",
+          "Designed 15+ normalized MySQL tables with ACID transactions for the hospital management platform."
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "technicalExperience": [
+      {
+        "organization": "Bank Alfalah Limited",
+        "position": "AI/ML Intern, IT Big Data Department",
+        "period": "Jun 2026 – Jul 2026",
+        "location": "Karachi, Pakistan",
+        "summary": "Designed and deployed the Secure AI Banking Gateway, a privacy-aware FastAPI service that routes sensitive requests between local and cloud LLMs.",
+        "technologies": [
+          "FastAPI",
+          "Qwen 2.5",
+          "LoRA",
+          "GGUF",
+          "llama.cpp",
+          "RAG",
+          "JWT"
+        ],
+        "contributions": [
+          "Built NLP detection and redaction, RAG, JWT authentication, rate limiting, conversation memory, and OpenAI-compatible APIs.",
+          "Fine-tuned Qwen 2.5 0.5B with LoRA on 5,000 banking-support examples: eval loss 0.1885, perplexity 1.2074.",
+          "Converted the model to GGUF and deployed it through llama.cpp for CPU-based local inference."
+        ]
+      },
+      {
+        "organization": "Freelance",
+        "position": "Full Stack Developer (Contract)",
+        "period": "Jun 2025 – Aug 2025",
+        "location": "Remote",
+        "summary": "Next.js, React and API development for client projects.",
+        "technologies": [
+          "Next.js 14",
+          "React",
+          "REST APIs",
+          "Stripe",
+          "OAuth 2.0"
+        ],
+        "contributions": [
+          "Delivered 3 production-ready full-stack applications using Next.js 14 and REST APIs; achieved 90+ Lighthouse scores and a 40% LCP improvement through code splitting and lazy loading.",
+          "Implemented Stripe payment flows, OAuth 2.0 authentication, and third-party API integrations; delivered all client projects on time through Agile sprints."
+        ]
+      },
+      {
+        "organization": "FAST-NUCES",
+        "position": "Teaching Assistant, Programming Fundamentals",
+        "period": "Jan 2025 – Dec 2025",
+        "location": "Karachi",
+        "summary": "Teaching assistant for the Programming Fundamentals course.",
+        "technologies": [
+          "C++"
+        ],
+        "contributions": [
+          "Mentored 50+ students in C++ and algorithms; designed 15+ assignments, improving the class average by 20%."
+        ]
+      }
+    ],
+    "leadership": [
+      {
+        "organization": "PROCOM’26 AI Grand Prix",
+        "position": "Head of AI Module",
+        "summary": "Led the AI module for an F1-themed machine learning competition involving 35 teams.",
+        "responsibilities": [
+          "Competition planning",
+          "AI module coordination",
+          "Technical collaboration",
+          "Team coordination"
+        ],
+        "contributions": [
+          "Led an AI competition track evaluating ML solutions from 50+ participants across Pakistan."
+        ]
+      },
+      {
+        "organization": "Robotics and Automation Society",
+        "position": "AI Division Leadership",
+        "summary": "Leadership role in the society’s AI division at FAST-NUCES.",
+        "responsibilities": [
+          "Organized university-wide AI/ML workshops and inter-university hackathons"
+        ],
+        "contributions": [
+          "Grew technical community engagement by 150%."
+        ]
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Second Place",
+        "context": "Web Hunt"
+      },
+      {
+        "title": "400+ problems solved",
+        "context": "LeetCode"
+      },
+      {
+        "title": "Six badges",
+        "context": "LeetCode"
+      }
+    ]
+  },
+  "expertise": [
+    {
+      "title": "AI & Machine Learning",
+      "description": "Building, training and evaluating machine learning and deep learning models — then shipping them behind a real interface instead of leaving them in a notebook.",
+      "items": [
+        "Python",
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "Computer Vision",
+        "Scikit-learn",
+        "TensorFlow / Keras"
+      ]
+    },
+    {
+      "title": "Full-Stack Development",
+      "description": "The interfaces, the servers behind them, and the APIs in between — designed as one coherent system rather than three disconnected layers.",
+      "items": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS",
+        "FastAPI",
+        "Node.js",
+        "Express"
+      ]
+    },
+    {
+      "title": "Data & Infrastructure",
+      "description": "Where the data lives, how it's queried, and how the whole application is packaged, versioned and moved from local to production.",
+      "items": [
+        "SQL",
+        "MySQL",
+        "Supabase",
+        "Docker",
+        "Git",
+        "REST APIs",
+        "Redis"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai-ml",
+      "title": "AI & Machine Learning",
+      "description": "Building, training and evaluating machine learning and deep learning models.",
+      "skills": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "NumPy"
+        },
+        {
+          "name": "Pandas"
+        },
+        {
+          "name": "Scikit-learn",
+          "aliases": [
+            "StandardScaler",
+            "PCA",
+            "KMeans"
+          ]
+        },
+        {
+          "name": "PyTorch"
+        },
+        {
+          "name": "TensorFlow"
+        },
+        {
+          "name": "Keras"
+        },
+        {
+          "name": "NLP"
+        },
+        {
+          "name": "Machine Learning"
+        },
+        {
+          "name": "Deep Learning"
+        },
+        {
+          "name": "Computer Vision"
+        },
+        {
+          "name": "Model Evaluation"
+        },
+        {
+          "name": "Feature Engineering"
+        }
+      ]
+    },
+    {
+      "id": "full-stack",
+      "title": "Full-Stack Development",
+      "description": "The interfaces, the servers behind them and the APIs between.",
+      "skills": [
+        {
+          "name": "React"
+        },
+        {
+          "name": "Next.js"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "HTML5",
+          "aliases": [
+            "HTML"
+          ]
+        },
+        {
+          "name": "CSS3",
+          "aliases": [
+            "CSS"
+          ]
+        },
+        {
+          "name": "Tailwind CSS"
+        },
+        {
+          "name": "Node.js"
+        },
+        {
+          "name": "Express.js",
+          "aliases": [
+            "Express"
+          ]
+        },
+        {
+          "name": "FastAPI"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend & System Engineering",
+      "description": "Services, authentication, data handling and AI integration behind the interface.",
+      "skills": [
+        {
+          "name": "REST APIs"
+        },
+        {
+          "name": "Authentication"
+        },
+        {
+          "name": "JWT"
+        },
+        {
+          "name": "API Integration"
+        },
+        {
+          "name": "Database Design"
+        },
+        {
+          "name": "Backend Architecture"
+        },
+        {
+          "name": "Data Processing"
+        },
+        {
+          "name": "Prompt Engineering"
+        },
+        {
+          "name": "AI Integration"
+        }
+      ]
+    },
+    {
+      "id": "data-infrastructure",
+      "title": "Databases & Infrastructure",
+      "description": "Where data lives, and how applications are packaged and versioned.",
+      "skills": [
+        {
+          "name": "MySQL"
+        },
+        {
+          "name": "SQL Server"
+        },
+        {
+          "name": "Supabase"
+        },
+        {
+          "name": "Redis"
+        },
+        {
+          "name": "Prisma"
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "GitHub"
+        }
+      ]
+    },
+    {
+      "id": "concepts",
+      "title": "Engineering Concepts",
+      "description": "The fundamentals the rest of the work rests on.",
+      "skills": [
+        {
+          "name": "Data Structures and Algorithms"
+        },
+        {
+          "name": "Object-Oriented Programming"
+        },
+        {
+          "name": "Software Design"
+        },
+        {
+          "name": "Model Deployment"
+        },
+        {
+          "name": "System Integration"
+        },
+        {
+          "name": "Debugging"
+        },
+        {
+          "name": "Performance Optimization"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "secure-ai-banking-gateway",
+      "title": "Secure AI Banking Gateway",
+      "category": "AI Engineering / Backend Systems",
+      "filters": [
+        "ai-ml",
+        "backend",
+        "deep-learning"
+      ],
+      "disciplines": [
+        "AI",
+        "Full-stack"
+      ],
+      "summary": "A secure AI gateway that processes sensitive banking requests through local AI infrastructure while routing suitable non-sensitive requests to cloud AI services.",
+      "stack": [
+        "FastAPI",
+        "Qwen2.5",
+        "LoRA",
+        "GGUF",
+        "llama.cpp",
+        "JWT",
+        "Rate limiting",
+        "Data redaction"
+      ],
+      "highlights": [
+        "FastAPI backend",
+        "Qwen2.5 fine-tuning using LoRA",
+        "Local inference using GGUF and llama.cpp",
+        "Sensitive data detection and redaction",
+        "JWT authentication and rate limiting",
+        "Prompt and context management",
+        "OpenAI-compatible API interface"
+      ],
+      "featured": true,
+      "caseStudy": {
+        "problem": {
+          "statement": "Banking requests can contain sensitive customer data, so they need to be processed on local infrastructure, while requests that are not sensitive can use cloud AI services. Something has to sit in front of both and decide.",
+          "importance": {
+            "todo": "Why keeping sensitive banking data local mattered for this project."
+          },
+          "limitations": {
+            "todo": "What the alternatives (sending everything to a cloud model, or running everything locally) lacked."
+          }
+        },
+        "solution": {
+          "summary": "A gateway service that authenticates and rate-limits every request, detects and redacts sensitive data, and then serves the request from a locally hosted fine-tuned model or routes it to a cloud AI service when it is suitable.",
+          "points": [
+            "A FastAPI backend exposes an OpenAI-compatible API, so existing client code can call it.",
+            "A Qwen2.5 model fine-tuned with LoRA runs locally through GGUF and llama.cpp.",
+            "Sensitive data is detected and redacted before a request goes further.",
+            "JWT authentication and rate limiting control who can call the gateway and how often.",
+            "Prompt and context management is handled in the gateway."
+          ]
+        },
+        "contribution": {
+          "todo": "What you designed and built yourself, and anything done as part of a team."
+        },
+        "architecture": {
+          "status": "draft",
+          "caption": "Layered view built from the project’s technology list.",
+          "layers": [
+            {
+              "label": "Client",
+              "nodes": [
+                {
+                  "name": "Client application",
+                  "detail": "OpenAI-style requests"
+                }
+              ]
+            },
+            {
+              "label": "API layer",
+              "nodes": [
+                {
+                  "name": "FastAPI gateway",
+                  "detail": "OpenAI-compatible API"
+                },
+                {
+                  "name": "JWT authentication"
+                },
+                {
+                  "name": "Rate limiting"
+                }
+              ]
+            },
+            {
+              "label": "Processing",
+              "nodes": [
+                {
+                  "name": "Sensitive data detection and redaction"
+                },
+                {
+                  "name": "Prompt and context management"
+                },
+                {
+                  "name": "Request routing"
+                }
+              ]
+            },
+            {
+              "label": "AI / ML",
+              "nodes": [
+                {
+                  "name": "Local model",
+                  "detail": "Qwen2.5, LoRA fine-tuned, GGUF on llama.cpp"
+                }
+              ]
+            },
+            {
+              "label": "External services",
+              "nodes": [
+                {
+                  "name": "Cloud AI services",
+                  "detail": "suitable non-sensitive requests"
+                }
+              ]
+            }
+          ]
+        },
+        "implementation": [
+          {
+            "title": "Serving layer",
+            "technologies": [
+              "FastAPI",
+              "OpenAI-compatible API"
+            ],
+            "role": "FastAPI provides the backend. Exposing an OpenAI-compatible interface means standard OpenAI client libraries can talk to the gateway without changes."
+          },
+          {
+            "title": "Model adaptation",
+            "technologies": [
+              "Qwen2.5",
+              "LoRA"
+            ],
+            "role": "LoRA fine-tunes Qwen2.5 by training small low-rank adapter weights instead of updating the whole model, which keeps fine-tuning light."
+          },
+          {
+            "title": "Local inference",
+            "technologies": [
+              "GGUF",
+              "llama.cpp"
+            ],
+            "role": "GGUF is the model file format that llama.cpp reads, which lets the fine-tuned model run on local hardware."
+          },
+          {
+            "title": "Access control",
+            "technologies": [
+              "JWT",
+              "Rate limiting"
+            ],
+            "role": "JWT identifies the caller, and rate limiting caps how many requests a caller can make in a period."
+          },
+          {
+            "title": "Data protection",
+            "technologies": [
+              "Sensitive data detection",
+              "Redaction"
+            ],
+            "role": "Requests are checked for sensitive data and detected values are redacted. Suitable non-sensitive requests can be routed to cloud AI services."
+          },
+          {
+            "title": "Prompt and context handling",
+            "technologies": [
+              "Prompt management",
+              "Context management"
+            ],
+            "role": "The gateway manages the prompts and conversation context sent to the model."
+          }
+        ],
+        "challenges": {
+          "todo": "Real technical challenges, decisions and fixes from building this gateway."
+        },
+        "results": {
+          "todo": "Verified outcomes only, such as measured behavior or test results. Do not add figures that were not measured."
+        },
+        "learnings": {
+          "todo": "What you learned building this project."
+        },
+        "gallery": [
+          {
+            "alt": "Secure AI Banking Gateway: main interface",
+            "caption": "Main interface"
+          },
+          {
+            "alt": "Secure AI Banking Gateway: key workflow",
+            "caption": "Key workflow"
+          },
+          {
+            "alt": "Secure AI Banking Gateway: implementation view",
+            "caption": "Implementation view"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "next-best-offer",
+      "title": "Next Best Offer Recommendation System",
+      "category": "Machine Learning / Data Engineering",
+      "filters": [
+        "ai-ml"
+      ],
+      "disciplines": [
+        "AI"
+      ],
+      "summary": "A recommendation pipeline that analyzes customer transaction and product data to generate personalized product recommendations.",
+      "stack": [
+        "Python",
+        "SQL Server",
+        "PyODBC",
+        "StandardScaler",
+        "PCA",
+        "KMeans"
+      ],
+      "highlights": [
+        "Python and SQL Server",
+        "PyODBC database integration",
+        "Data preprocessing with StandardScaler",
+        "PCA and KMeans clustering",
+        "Recommendation pipeline"
+      ],
+      "featured": true,
+      "caseStudy": {
+        "problem": {
+          "statement": "Personalized product recommendations depend on understanding how customers transact and which products they use, and that data lives in a relational database.",
+          "importance": {
+            "todo": "Why next-best-offer recommendations mattered for this project."
+          },
+          "limitations": {
+            "todo": "What generic or manual approaches to recommendation lacked."
+          }
+        },
+        "solution": {
+          "summary": "A Python pipeline that reads customer transaction and product data from SQL Server, prepares it, groups customers with PCA and KMeans, and produces personalized product recommendations.",
+          "points": [
+            "PyODBC connects the pipeline to SQL Server.",
+            "StandardScaler puts features on a common scale before modeling.",
+            "PCA reduces the feature space and KMeans clusters customers.",
+            "The recommendation pipeline turns the results into product recommendations."
+          ]
+        },
+        "contribution": {
+          "todo": "What you designed and built yourself, and anything done as part of a team."
+        },
+        "architecture": {
+          "status": "draft",
+          "caption": "Layered view built from the project’s technology list.",
+          "layers": [
+            {
+              "label": "Data",
+              "nodes": [
+                {
+                  "name": "SQL Server",
+                  "detail": "customer transaction and product data"
+                }
+              ]
+            },
+            {
+              "label": "Integration",
+              "nodes": [
+                {
+                  "name": "PyODBC",
+                  "detail": "database access from Python"
+                }
+              ]
+            },
+            {
+              "label": "AI / ML",
+              "nodes": [
+                {
+                  "name": "Data preprocessing"
+                },
+                {
+                  "name": "StandardScaler"
+                },
+                {
+                  "name": "PCA"
+                },
+                {
+                  "name": "KMeans clustering"
+                }
+              ]
+            },
+            {
+              "label": "Output",
+              "nodes": [
+                {
+                  "name": "Recommendation pipeline",
+                  "detail": "personalized product recommendations"
+                }
+              ]
+            }
+          ]
+        },
+        "implementation": [
+          {
+            "title": "Data access",
+            "technologies": [
+              "SQL Server",
+              "PyODBC"
+            ],
+            "role": "PyODBC connects Python to SQL Server so the pipeline can read customer transaction and product data directly from the database."
+          },
+          {
+            "title": "Preprocessing",
+            "technologies": [
+              "Data preprocessing",
+              "StandardScaler"
+            ],
+            "role": "StandardScaler rescales each feature to zero mean and unit variance, so features with large ranges do not dominate distance-based methods."
+          },
+          {
+            "title": "Dimensionality reduction",
+            "technologies": [
+              "PCA"
+            ],
+            "role": "PCA projects the scaled features onto fewer components that keep most of the variance, which simplifies clustering."
+          },
+          {
+            "title": "Customer segmentation",
+            "technologies": [
+              "KMeans"
+            ],
+            "role": "KMeans groups customers into clusters of similar behavior."
+          },
+          {
+            "title": "Recommendation and integration",
+            "technologies": [
+              "Recommendation pipeline",
+              "Database integration"
+            ],
+            "role": "The pipeline turns the segmentation into personalized product recommendations and integrates with the database."
+          }
+        ],
+        "challenges": {
+          "todo": "Real technical challenges, decisions and fixes from building this pipeline."
+        },
+        "results": {
+          "todo": "Verified outcomes only, such as evaluation results. Do not add figures that were not measured."
+        },
+        "learnings": {
+          "todo": "What you learned building this project."
+        },
+        "gallery": [
+          {
+            "alt": "Next Best Offer Recommendation System: main interface",
+            "caption": "Main interface"
+          },
+          {
+            "alt": "Next Best Offer Recommendation System: key workflow",
+            "caption": "Key workflow"
+          },
+          {
+            "alt": "Next Best Offer Recommendation System: implementation view",
+            "caption": "Implementation view"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "super-tic-tac-toe-ai",
+      "title": "Super Tic-Tac-Toe AI",
+      "category": "AI / Full-Stack Development",
+      "filters": [
+        "ai-ml",
+        "full-stack"
+      ],
+      "disciplines": [
+        "AI",
+        "Full-stack"
+      ],
+      "summary": "An intelligent Super Tic-Tac-Toe application with nine interconnected boards and an AI opponent.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Minimax",
+        "Alpha-Beta pruning"
+      ],
+      "highlights": [
+        "FastAPI and Python",
+        "HTML, CSS and JavaScript interface",
+        "Minimax algorithm",
+        "Alpha-Beta pruning",
+        "Game-state management"
+      ],
+      "featured": true,
+      "caseStudy": {
+        "problem": {
+          "statement": "Super Tic-Tac-Toe has nine interconnected boards, so its state space is far larger than standard tic-tac-toe, and a computer opponent has to search it efficiently.",
+          "importance": {
+            "todo": "Why you chose this game and what made the AI opponent worth building."
+          },
+          "limitations": {
+            "todo": "What simpler approaches to the opponent lacked."
+          }
+        },
+        "solution": {
+          "summary": "A web application with an interactive browser interface, a FastAPI backend that manages game state, and an AI opponent that uses Minimax with Alpha-Beta pruning.",
+          "points": [
+            "The interface is built with HTML, CSS and JavaScript.",
+            "FastAPI and Python provide the backend.",
+            "Game-state management tracks the nine boards.",
+            "Minimax with Alpha-Beta pruning chooses the AI’s moves."
+          ]
+        },
+        "contribution": {
+          "todo": "What you designed and built yourself, and anything done as part of a team."
+        },
+        "architecture": {
+          "status": "draft",
+          "caption": "Layered view built from the project’s technology list.",
+          "layers": [
+            {
+              "label": "Frontend",
+              "nodes": [
+                {
+                  "name": "Interactive interface",
+                  "detail": "HTML, CSS, JavaScript"
+                }
+              ]
+            },
+            {
+              "label": "API layer",
+              "nodes": [
+                {
+                  "name": "FastAPI",
+                  "detail": "Python backend"
+                }
+              ]
+            },
+            {
+              "label": "Game logic",
+              "nodes": [
+                {
+                  "name": "Game-state management",
+                  "detail": "nine boards"
+                },
+                {
+                  "name": "AI opponent",
+                  "detail": "Minimax with Alpha-Beta pruning"
+                }
+              ]
+            }
+          ]
+        },
+        "implementation": [
+          {
+            "title": "Interface",
+            "technologies": [
+              "HTML",
+              "CSS",
+              "JavaScript"
+            ],
+            "role": "The browser interface renders the nine interconnected boards and handles player input."
+          },
+          {
+            "title": "Backend",
+            "technologies": [
+              "Python",
+              "FastAPI"
+            ],
+            "role": "A FastAPI backend written in Python provides the application server."
+          },
+          {
+            "title": "Game state",
+            "technologies": [
+              "Game-state management"
+            ],
+            "role": "Game-state management keeps track of the state of all nine boards as moves are played."
+          },
+          {
+            "title": "AI opponent",
+            "technologies": [
+              "Minimax",
+              "Alpha-Beta pruning"
+            ],
+            "role": "Minimax searches the game tree assuming both players play optimally. Alpha-Beta pruning skips branches that cannot change the result, which makes deeper search practical."
+          }
+        ],
+        "challenges": {
+          "todo": "Real technical challenges, decisions and fixes, for example how the search depth or evaluation was chosen."
+        },
+        "results": {
+          "todo": "Verified outcomes only, such as how the AI performs against a baseline. Do not add figures that were not measured."
+        },
+        "learnings": {
+          "todo": "What you learned building this project."
+        },
+        "gallery": [
+          {
+            "alt": "Super Tic-Tac-Toe AI: main interface",
+            "caption": "Main interface"
+          },
+          {
+            "alt": "Super Tic-Tac-Toe AI: key workflow",
+            "caption": "Key workflow"
+          },
+          {
+            "alt": "Super Tic-Tac-Toe AI: implementation view",
+            "caption": "Implementation view"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fake-job-posting-prediction",
+      "title": "Fake Job Posting Prediction",
+      "category": "Machine Learning / Full-Stack",
+      "filters": [
+        "ai-ml",
+        "full-stack",
+        "deep-learning"
+      ],
+      "disciplines": [
+        "AI",
+        "Full-stack"
+      ],
+      "summary": "An intelligent application that analyzes job descriptions and predicts whether a job posting may be fraudulent.",
+      "stack": [
+        "TF-IDF",
+        "SMOTE",
+        "Keras",
+        "Flask",
+        "React",
+        "Docker"
+      ],
+      "highlights": [
+        "TF-IDF text features",
+        "SMOTE for class balance",
+        "Keras model",
+        "Flask API",
+        "React front end",
+        "Docker",
+        "Machine learning classification"
+      ],
+      "featured": true,
+      "caseStudy": {
+        "problem": {
+          "statement": "People reading a job posting need a way to judge whether it may be fraudulent, based on the description.",
+          "importance": {
+            "todo": "Why fraudulent job postings are a problem worth solving."
+          },
+          "limitations": {
+            "todo": "What manual checking or simple rules lacked."
+          }
+        },
+        "solution": {
+          "summary": "A text-classification application: job descriptions are turned into TF-IDF features, a Keras model predicts whether the posting may be fraudulent, and a Flask API with a React front end makes it usable.",
+          "points": [
+            "TF-IDF converts posting text into numeric features.",
+            "SMOTE addresses class imbalance in the training data.",
+            "A Keras model performs the classification.",
+            "Flask serves the model and React provides the interface.",
+            "Docker packages the application."
+          ]
+        },
+        "contribution": {
+          "todo": "What you designed and built yourself, and anything done as part of a team."
+        },
+        "architecture": {
+          "status": "draft",
+          "caption": "Layered view built from the project’s technology list.",
+          "layers": [
+            {
+              "label": "Frontend",
+              "nodes": [
+                {
+                  "name": "React interface",
+                  "detail": "job description input"
+                }
+              ]
+            },
+            {
+              "label": "API layer",
+              "nodes": [
+                {
+                  "name": "Flask API"
+                }
+              ]
+            },
+            {
+              "label": "AI / ML",
+              "nodes": [
+                {
+                  "name": "TF-IDF features"
+                },
+                {
+                  "name": "Keras classifier"
+                },
+                {
+                  "name": "SMOTE",
+                  "detail": "applied to training data"
+                }
+              ]
+            },
+            {
+              "label": "Infrastructure",
+              "nodes": [
+                {
+                  "name": "Docker"
+                }
+              ]
+            }
+          ]
+        },
+        "implementation": [
+          {
+            "title": "Text features",
+            "technologies": [
+              "TF-IDF"
+            ],
+            "role": "TF-IDF weights each term by how distinctive it is across postings, turning job descriptions into numeric features."
+          },
+          {
+            "title": "Class balance",
+            "technologies": [
+              "SMOTE"
+            ],
+            "role": "SMOTE oversamples the minority class by creating synthetic examples, so the classifier does not simply favor the majority class."
+          },
+          {
+            "title": "Classification model",
+            "technologies": [
+              "Keras",
+              "Machine learning classification"
+            ],
+            "role": "A Keras model classifies a posting as likely fraudulent or not."
+          },
+          {
+            "title": "API",
+            "technologies": [
+              "Flask"
+            ],
+            "role": "Flask exposes the model so the front end can request predictions."
+          },
+          {
+            "title": "Interface",
+            "technologies": [
+              "React"
+            ],
+            "role": "React provides the interface where a job description is submitted and the prediction is shown."
+          },
+          {
+            "title": "Packaging",
+            "technologies": [
+              "Docker"
+            ],
+            "role": "Docker packages the application so it runs the same way across environments."
+          }
+        ],
+        "challenges": {
+          "todo": "Real technical challenges, decisions and fixes, for example around imbalanced data."
+        },
+        "results": {
+          "todo": "Verified outcomes only, such as evaluation metrics you measured. Do not add figures that were not measured."
+        },
+        "learnings": {
+          "todo": "What you learned building this project."
+        },
+        "gallery": [
+          {
+            "alt": "Fake Job Posting Prediction: main interface",
+            "caption": "Main interface"
+          },
+          {
+            "alt": "Fake Job Posting Prediction: key workflow",
+            "caption": "Key workflow"
+          },
+          {
+            "alt": "Fake Job Posting Prediction: implementation view",
+            "caption": "Implementation view"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "real-estate-marketplace",
+      "title": "Real Estate Marketplace",
+      "category": "Full-Stack Engineering",
+      "filters": [
+        "full-stack"
+      ],
+      "disciplines": [
+        "Full-stack"
+      ],
+      "summary": "A full-stack real estate marketplace designed to connect users with property listings and modern transaction workflows.",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Prisma",
+        "Supabase",
+        "Kinde",
+        "Stripe"
+      ],
+      "highlights": [
+        "Next.js, TypeScript and Tailwind CSS",
+        "Prisma and Supabase",
+        "Kinde authentication",
+        "Stripe integration"
+      ],
+      "caseStudy": {
+        "problem": {
+          "statement": "Users need one place to find property listings and to complete the transaction workflows that follow.",
+          "importance": {
+            "todo": "Why this marketplace was worth building."
+          },
+          "limitations": {
+            "todo": "What existing listing or transaction workflows lacked."
+          }
+        },
+        "solution": {
+          "summary": "A Next.js and TypeScript marketplace with authenticated users, a database layer built on Prisma and Supabase, and Stripe handling payments.",
+          "points": [
+            "Next.js, TypeScript and Tailwind CSS build the application.",
+            "Prisma and Supabase provide data access and storage.",
+            "Kinde handles authentication.",
+            "Stripe is integrated for transactions."
+          ]
+        },
+        "contribution": {
+          "todo": "What you designed and built yourself, and anything done as part of a team."
+        },
+        "architecture": {
+          "status": "draft",
+          "caption": "Layered view built from the project’s technology list.",
+          "layers": [
+            {
+              "label": "Frontend",
+              "nodes": [
+                {
+                  "name": "Next.js application",
+                  "detail": "TypeScript, Tailwind CSS"
+                }
+              ]
+            },
+            {
+              "label": "Authentication",
+              "nodes": [
+                {
+                  "name": "Kinde"
+                }
+              ]
+            },
+            {
+              "label": "Data",
+              "nodes": [
+                {
+                  "name": "Prisma"
+                },
+                {
+                  "name": "Supabase"
+                }
+              ]
+            },
+            {
+              "label": "External services",
+              "nodes": [
+                {
+                  "name": "Stripe",
+                  "detail": "payments"
+                }
+              ]
+            }
+          ]
+        },
+        "implementation": [
+          {
+            "title": "Application",
+            "technologies": [
+              "Next.js",
+              "TypeScript",
+              "Tailwind CSS"
+            ],
+            "role": "Next.js provides the application framework, TypeScript adds static typing, and Tailwind CSS handles styling."
+          },
+          {
+            "title": "Data layer",
+            "technologies": [
+              "Prisma",
+              "Supabase"
+            ],
+            "role": "Prisma is the type-safe database client, and Supabase provides the hosted database."
+          },
+          {
+            "title": "Authentication",
+            "technologies": [
+              "Kinde"
+            ],
+            "role": "Kinde manages user sign-in and sessions."
+          },
+          {
+            "title": "Payments",
+            "technologies": [
+              "Stripe"
+            ],
+            "role": "Stripe processes payments for transaction workflows."
+          }
+        ],
+        "challenges": {
+          "todo": "Real technical challenges, decisions and fixes from building this marketplace."
+        },
+        "results": {
+          "todo": "Verified outcomes only. Do not add user counts, revenue or traffic that were not measured."
+        },
+        "learnings": {
+          "todo": "What you learned building this project."
+        },
+        "gallery": [
+          {
+            "alt": "Real Estate Marketplace: main interface",
+            "caption": "Main interface"
+          },
+          {
+            "alt": "Real Estate Marketplace: key workflow",
+            "caption": "Key workflow"
+          },
+          {
+            "alt": "Real Estate Marketplace: implementation view",
+            "caption": "Implementation view"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "smart-healthcare-management",
+      "title": "Smart Healthcare Management System",
+      "category": "Full-Stack Engineering",
+      "filters": [
+        "full-stack"
+      ],
+      "disciplines": [
+        "Full-stack"
+      ],
+      "summary": "A healthcare management application built around structured patient and operational workflows.",
+      "stack": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "JWT",
+        "REST APIs"
+      ],
+      "highlights": [
+        "Next.js and React",
+        "Node.js and Express",
+        "MySQL",
+        "JWT authentication",
+        "REST APIs"
+      ],
+      "caseStudy": {
+        "problem": {
+          "statement": "Healthcare operations depend on structured patient and operational workflows that need to be recorded and managed consistently.",
+          "importance": {
+            "todo": "Why this system was worth building."
+          },
+          "limitations": {
+            "todo": "What existing or manual workflows lacked."
+          }
+        },
+        "solution": {
+          "summary": "A web application with a React and Next.js front end, a Node.js and Express REST API, MySQL storage, and JWT authentication.",
+          "points": [
+            "Next.js and React provide the front end.",
+            "Node.js and Express expose REST APIs.",
+            "MySQL stores the application data.",
+            "JWT authentication protects access."
+          ]
+        },
+        "contribution": {
+          "todo": "What you designed and built yourself, and anything done as part of a team."
+        },
+        "architecture": {
+          "status": "draft",
+          "caption": "Layered view built from the project’s technology list.",
+          "layers": [
+            {
+              "label": "Frontend",
+              "nodes": [
+                {
+                  "name": "React / Next.js application"
+                }
+              ]
+            },
+            {
+              "label": "API layer",
+              "nodes": [
+                {
+                  "name": "Express on Node.js",
+                  "detail": "REST APIs"
+                },
+                {
+                  "name": "JWT authentication"
+                }
+              ]
+            },
+            {
+              "label": "Data",
+              "nodes": [
+                {
+                  "name": "MySQL"
+                }
+              ]
+            }
+          ]
+        },
+        "implementation": [
+          {
+            "title": "Frontend",
+            "technologies": [
+              "Next.js",
+              "React"
+            ],
+            "role": "The interface is built with React through Next.js."
+          },
+          {
+            "title": "API",
+            "technologies": [
+              "Node.js",
+              "Express",
+              "REST APIs"
+            ],
+            "role": "Express on Node.js exposes the REST APIs the front end calls."
+          },
+          {
+            "title": "Authentication",
+            "technologies": [
+              "JWT"
+            ],
+            "role": "JWT identifies the signed-in user on each request."
+          },
+          {
+            "title": "Storage",
+            "technologies": [
+              "MySQL"
+            ],
+            "role": "MySQL stores the application data in relational tables."
+          }
+        ],
+        "challenges": {
+          "todo": "Real technical challenges, decisions and fixes from building this system."
+        },
+        "results": {
+          "todo": "Verified outcomes only. Do not add user counts or impact that was not measured."
+        },
+        "learnings": {
+          "todo": "What you learned building this project."
+        },
+        "gallery": [
+          {
+            "alt": "Smart Healthcare Management System: main interface",
+            "caption": "Main interface"
+          },
+          {
+            "alt": "Smart Healthcare Management System: key workflow",
+            "caption": "Key workflow"
+          },
+          {
+            "alt": "Smart Healthcare Management System: implementation view",
+            "caption": "Implementation view"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation } from "@/data/navigation";
-import { profile } from "@/data/profile";
-
-const initials = profile.name
-  .split(" ")
-  .map((part) => part[0])
-  .join("")
-  .toUpperCase();
+import type { SiteContent } from "@/data/site-content";
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -21,8 +14,28 @@ function isActive(pathname: string, href: string) {
  * Fixed to the top: transparent over the page, a frosted bar once scrolled.
  * Pages other than home get a spacer so their first section clears the bar.
  */
-export function Header() {
-  const pathname = usePathname();
+type HeaderProps = Pick<SiteContent, "navigation" | "profile">;
+
+/** Reads the current URL (needs a Suspense boundary, see layout.tsx). */
+export function Header(props: HeaderProps) {
+  return <HeaderView {...props} pathname={usePathname()} />;
+}
+
+/**
+ * The header itself. `pathname` is null in the Suspense fallback, which renders
+ * the same bar without the active-page marker until the URL is known.
+ */
+export function HeaderView({
+  navigation,
+  profile,
+  pathname: currentPath,
+}: HeaderProps & { pathname: string | null }) {
+  const pathname = currentPath ?? "";
+  const initials = profile.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
   const progressRef = useRef<HTMLSpanElement>(null);
   const [stuck, setStuck] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -62,6 +75,8 @@ export function Header() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <div className="he-root he-shell">
@@ -146,7 +161,7 @@ export function Header() {
         </nav>
       </header>
 
-      {pathname !== "/" && <div className="he-nav-spacer" aria-hidden />}
+      {currentPath !== "/" && <div className="he-nav-spacer" aria-hidden />}
     </div>
   );
 }

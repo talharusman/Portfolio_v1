@@ -5,8 +5,7 @@ import { ContactCopyButton } from "@/components/ContactCopyButton";
 import { ContactForm } from "@/components/ContactForm";
 import { ExperienceEffects } from "@/components/ExperienceEffects";
 import { ObsidianPage } from "@/components/ObsidianPage";
-import { profile } from "@/data/profile";
-import { resume } from "@/data/resume";
+import { getSiteContent } from "@/lib/content";
 import { ContactFormSection } from "@/sections/ContactFormSection";
 import { resumePdfAvailable } from "@/sections/ResumeSections";
 import "@/styles/contact-page.css";
@@ -27,7 +26,7 @@ const steps = [
 ];
 
 // Answers stay within what the owner's resume and data support (see TASKS.md).
-const faqs = [
+const faqsFor = (location: string) => [
   {
     q: "Are you open to full-time work?",
     a: "Yes. I’m open to roles in full-stack development and AI engineering, especially on teams where model work and product engineering sit close together.",
@@ -46,7 +45,7 @@ const faqs = [
   },
   {
     q: "Where are you based?",
-    a: `${profile.location} (PKT, UTC+5). My freelance work was done remotely, with async communication and scheduled calls.`,
+    a: `${location} (PKT, UTC+5). My freelance work was done remotely, with async communication and scheduled calls.`,
   },
 ];
 
@@ -77,8 +76,10 @@ const icons = {
   ),
 } as const;
 
-export default function ContactPage() {
-  const pdf = resumePdfAvailable();
+export default async function ContactPage() {
+  const { profile, resume } = await getSiteContent();
+  const faqs = faqsFor(profile.location);
+  const pdf = resumePdfAvailable(resume.file.publicPath);
   const resumeLink = pdf
     ? { href: resume.file.publicPath, download: resume.file.downloadName }
     : { href: "/resume" };
@@ -209,7 +210,7 @@ export default function ContactPage() {
 
                 {/* Disabled until the server is configured; the real state resolves at request time. */}
                 <Suspense fallback={<ContactForm disabled email={profile.email} />}>
-                  <ContactFormSection />
+                  <ContactFormSection email={profile.email} />
                 </Suspense>
 
                 <div className="cp-form-note">

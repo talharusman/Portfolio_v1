@@ -3,11 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExperienceEffects } from "@/components/ExperienceEffects";
 import { ObsidianPage } from "@/components/ObsidianPage";
-import { about } from "@/data/about";
-import { achievements, leadership, technicalExperience } from "@/data/experience";
-import { projects } from "@/data/projects";
 import { isTodo } from "@/data/projects/types";
-import { resume } from "@/data/resume";
+import { getSiteContent } from "@/lib/content";
 import { resumePdfAvailable } from "@/sections/ResumeSections";
 import "@/styles/contact-page.css";
 import "@/styles/about-page.css";
@@ -51,13 +48,6 @@ function Point({ text }: { text: string }) {
   );
 }
 
-const milestones = [
-  ...leadership.map((item) => ({ title: item.position, meta: item.organization, icon: "lead" as const })),
-  ...achievements.map((item) => ({ title: item.title, meta: item.context, icon: "star" as const })),
-];
-
-const toolkit = resume.skills.filter((group) => ["Languages", "Web & Data", "AI/ML"].includes(group.group));
-
 function Check() {
   return (
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden>
@@ -66,8 +56,18 @@ function Check() {
   );
 }
 
-export default function ExperiencePage() {
-  const pdf = resumePdfAvailable();
+export default async function ExperiencePage() {
+  const { about, experience, projects, resume } = await getSiteContent();
+  const { achievements, leadership, technicalExperience } = experience;
+
+  const milestones = [
+    ...leadership.map((item) => ({ title: item.position, meta: item.organization, icon: "lead" as const })),
+    ...achievements.map((item) => ({ title: item.title, meta: item.context, icon: "star" as const })),
+  ];
+
+  const toolkit = resume.skills.filter((group) => ["Languages", "Web & Data", "AI/ML"].includes(group.group));
+
+  const pdf = resumePdfAvailable(resume.file.publicPath);
   const resumeLink = pdf
     ? { href: resume.file.publicPath, download: resume.file.downloadName }
     : { href: "/resume" };
