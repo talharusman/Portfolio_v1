@@ -5,18 +5,19 @@
  */
 
 .xl-root {
-  --xl-paper: var(--he-paper);
-  --xl-paper-2: var(--he-paper-2);
-  --xl-ink: var(--he-ink);
-  --xl-ink-soft: var(--he-ink-2);
-  --xl-ink-faint: #75614f;
-  --xl-line: #e4d8c9;
-  --xl-accent: var(--he-accent);
-  --xl-accent-deep: #8e2a14;
+  /* Same tokens as About, Projects and Expertise (--ob-*, globals.css). */
+  --xl-paper: var(--ob-bg);
+  --xl-paper-2: var(--ob-surface);
+  --xl-ink: var(--ob-text);
+  --xl-ink-soft: var(--ob-muted);
+  --xl-ink-faint: var(--ob-meta);
+  --xl-line: var(--ob-line);
+  --xl-accent: var(--ob-accent);
+  --xl-accent-deep: var(--ob-accent);
   --xl-max: 1220px;
   --xl-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 
-  background: var(--xl-paper);
+  background: transparent;
   color: var(--xl-ink);
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 16px;
@@ -106,7 +107,7 @@
   margin: 22px 0 26px;
 }
 .xl-hero h1 .xl-thin {
-  color: var(--xl-ink-faint);
+  color: var(--xl-accent);
 }
 .xl-actions {
   display: flex;
@@ -140,21 +141,23 @@
   transform: translateX(5px);
 }
 .xl-btn-solid {
-  background: var(--xl-ink);
-  color: var(--xl-paper);
+  background: var(--ob-accent);
+  border-color: var(--ob-accent);
+  color: var(--ob-on-accent);
 }
 .xl-btn-solid:hover {
-  background: var(--xl-accent);
-  border-color: var(--xl-accent);
+  background: var(--ob-accent-hover);
+  border-color: var(--ob-accent-hover);
   transform: translateY(-2px);
+  box-shadow: 0 14px 30px -14px rgba(194, 83, 43, 0.8);
 }
 .xl-btn-ghost {
-  background: transparent;
+  background: var(--ob-surface);
+  border-color: var(--ob-line);
   color: var(--xl-ink);
 }
 .xl-btn-ghost:hover {
-  background: var(--xl-ink);
-  color: var(--xl-paper);
+  border-color: var(--ob-line-hover);
   transform: translateY(-2px);
 }
 .xl-dot {
@@ -167,7 +170,8 @@
 /* log index card */
 .xl-logcard {
   border: 1px solid var(--xl-line);
-  background: var(--xl-paper-2);
+  background: var(--ob-surface);
+  box-shadow: var(--ob-card-shadow);
   padding: 26px 26px 12px;
   position: relative;
   overflow: hidden;
@@ -301,7 +305,6 @@
   scroll-margin-top: 70px;
 }
 .xl-sec-tint {
-  background: var(--xl-paper-2);
   border-top: 1px solid var(--xl-line);
   border-bottom: 1px solid var(--xl-line);
 }
@@ -411,7 +414,7 @@
   border: 1px solid var(--xl-line);
   color: var(--xl-ink-soft);
   border-radius: 2px;
-  background: var(--xl-paper-2);
+  background: var(--ob-surface-2);
 }
 .xl-tag.xl-hot {
   border-color: var(--xl-accent);
@@ -465,6 +468,7 @@
   padding: 6px 11px;
   border: 1px solid var(--xl-line);
   border-radius: 2px;
+  background: var(--ob-surface);
   color: var(--xl-ink-soft);
   transition:
     border-color 0.3s,
@@ -490,12 +494,12 @@
   border: 1px solid var(--xl-line);
 }
 .xl-cap {
-  background: var(--xl-paper);
+  background: var(--ob-surface);
   padding: 38px 32px 34px;
   transition: background 0.4s;
 }
 .xl-cap:hover {
-  background: #fffaf3;
+  background: var(--ob-surface-2);
 }
 .xl-idx,
 .xl-pn {
@@ -567,7 +571,8 @@
 .xl-work {
   border: 1px solid var(--xl-line);
   padding: 28px 26px 26px;
-  background: var(--xl-paper);
+  background: var(--ob-surface);
+  box-shadow: var(--ob-card-shadow);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -578,7 +583,7 @@
     box-shadow 0.35s;
 }
 .xl-work:hover {
-  border-color: var(--xl-ink);
+  border-color: var(--ob-line-hover);
   transform: translateY(-4px);
   box-shadow: 14px 14px 0 rgba(27, 21, 18, 0.06);
 }
@@ -630,54 +635,35 @@
   color: var(--xl-accent-deep);
 }
 
-/* ---------- closing ---------- */
+/* ---------- closing (light card, like the other pages' closing banner) ---------- */
 .xl-closing {
-  background: var(--xl-ink);
-  color: var(--xl-paper);
-  margin-top: 20px;
+  padding: 20px 0 110px;
 }
-.xl-closing .xl-wrap {
-  padding-top: 104px;
-  padding-bottom: 104px;
+.xl-closing-card {
+  border: 1px solid var(--xl-line);
+  background: var(--ob-surface);
+  box-shadow: var(--ob-card-shadow);
+  padding: 72px 64px 40px;
 }
 .xl-closing .xl-mono {
-  color: rgba(251, 246, 238, 0.55);
+  color: var(--xl-accent);
 }
 .xl-root .xl-closing h2 {
   margin: 24px 0 22px;
   max-width: 16ch;
 }
 .xl-closing p {
-  color: rgba(251, 246, 238, 0.72);
+  color: var(--xl-ink-soft);
   max-width: 56ch;
   font-size: 1.05rem;
 }
 .xl-closing .xl-actions {
   margin-top: 40px;
 }
-.xl-closing .xl-btn-solid {
-  background: var(--xl-paper);
-  color: var(--xl-ink);
-  border-color: var(--xl-paper);
-}
-.xl-closing .xl-btn-solid:hover {
-  background: var(--xl-accent);
-  border-color: var(--xl-accent);
-  color: #fff;
-}
-.xl-closing .xl-btn-ghost {
-  color: var(--xl-paper);
-  border-color: rgba(251, 246, 238, 0.32);
-}
-.xl-closing .xl-btn-ghost:hover {
-  background: var(--xl-paper);
-  color: var(--xl-ink);
-  border-color: var(--xl-paper);
-}
 .xl-next-row {
-  margin-top: 64px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(251, 246, 238, 0.16);
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--xl-line);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -691,11 +677,14 @@
   min-height: 44px;
   font-size: 13.4px;
   letter-spacing: 0.02em;
-  color: rgba(251, 246, 238, 0.85);
+  color: var(--xl-ink);
   transition: color 0.3s;
 }
+.xl-next-row a .xl-mono {
+  color: var(--xl-ink-faint);
+}
 .xl-next-row a:hover {
-  color: #f08a5d;
+  color: var(--xl-accent);
 }
 
 /* ---------- reveal (armed by ExperienceEffects; visible without JS) ---------- */
@@ -767,6 +756,9 @@
   }
   .xl-hero-grid {
     padding-bottom: 56px;
+  }
+  .xl-closing-card {
+    padding: 44px 22px 24px;
   }
   .xl-sec {
     padding: 76px 0;
