@@ -34,7 +34,7 @@ export function ProjectsHero() {
 
         <h1
           id="projects-title"
-          className="reveal mt-6 font-(family-name:--font-space-grotesk) text-[clamp(2rem,1rem+5.4vw,5.5rem)] leading-[0.94] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
+          className="reveal mt-6 font-(family-name:--font-fraunces) text-[clamp(2rem,1rem+5.4vw,5.5rem)] leading-[0.94] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
           style={revealDelay(100)}
         >
           Thoughtfully engineered.

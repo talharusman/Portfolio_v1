@@ -391,3 +391,58 @@ The owner asked for color-theme recommendations, explicitly wanting something th
 ## Expertise page, phase 2 of 2: stack matrix, inspector, project brief
 
 New `src/sections/SkillsMatrix.tsx` (client): project filter bar (All technologies + the six projects), clicking a project there or in any "Applied in" row highlights its technologies across all five domains (scale 1.02, others dimmed to 0.28), with a live count, Clear filter and a link to the case study; clicking a technology opens a fixed bottom inspector (domain, linked projects that set the filter, Escape or × to close). `src/sections/SkillDomains.tsx` is now a server wrapper that maps each technology to projects with `projectsUsing` (stack and highlights only). New `src/components/ProjectBrief.tsx`: the "Start a conversation" banner opens a native `<dialog>` brief (scope radios from the first four domain titles, name, email, message) that posts to the existing `submitContact` action, so it shows "Brief sent" only when the mail provider accepted the message, and shows the unavailable/error states otherwise. `ContactCta` takes an optional `briefScopes` prop; only `/skills` uses it, other pages still link to `/contact`. The Copy button and toast already existed. `globals.css`: `inspector-in` animation. Decision: the brief asked for an "instant confirmation"; not done, because CLAUDE.md forbids success states the provider did not confirm. Real counts differ from the brief's example: Secure AI Banking Gateway matches 2 listed technologies (FastAPI, JWT), since its other stack items are not in the skills list. Verified: tsc, lint, build; headless Chrome interaction test (filter counts, dimming, applied-in filter, inspector open/filter/Escape, modal open, empty submit shows four inline errors and focuses the scope field, close, no overflow at 390px, no console errors). Not tested: a real successful send (avoided sending real mail).
+
+## Home page rebuilt on a new "warm editorial" design
+
+The owner supplied a complete standalone reference file (`homepage.html`: warm paper/terracotta palette, Fraunces serif display, scroll progress bar, magnetic buttons, pointer-following hero spotlight, line-reveal headline, floating portrait tags, tech ticker, dark contact section) and asked for the Next.js home page to match it exactly on both small and large screens. Ported it as a new, fully self-contained design rather than reinterpreting it in the existing token systems, since the reference is visually unrelated to both the drawing-sheet and Obsidian/Alabaster systems already on the site.
+
+**Skills used:** `frontend-design` (loaded; the brief itself was prescriptive pixel-for-pixel, so no new design decisions were made beyond content substitution).
+
+### Done
+- New `src/styles/home-editorial.css`: the reference file's ~700 lines of CSS, scoped entirely under `.he-root` (every class and custom property prefixed `he-`), so it cannot leak onto or be overridden by any other page. Breakpoints (1120 / 820 / 560px) kept exactly as given, not remapped to Tailwind's scale, so the responsive behavior is a direct port, not a reinterpretation.
+- New `src/components/home-editorial/HomeEditorial.tsx` (client component): the whole page — nav, hero, overview strip, ticker, capabilities, contact, footer — plus the ported interactions (scroll progress, nav "stuck" state, mobile menu, IntersectionObserver reveal, hero spotlight, magnetic buttons, copy-to-clipboard). All copy and links are props from `src/app/page.tsx`, built from existing `home`, `expertise`, `profile` data — no new hardcoded data shapes, so nothing else in the app was touched or put at risk.
+- Added Fraunces and Inter via `next/font/google` (`src/lib/fonts.ts`), applied only on the home page's own wrapper (not the global `<html>` className), so other pages' bundles are unaffected.
+- `src/components/layout/Header.tsx` and `Footer.tsx` now return `null` on `/`, since the new design renders its own complete nav and footer (same pattern Header already used per-route for the Obsidian bar).
+- Placeholder content from the reference replaced with real data throughout: "Your Name"/"YN" → Talha Rusman/"TR"; stock Unsplash photo → the real portrait (`/images/talha-rusman.png`, via `next/image` with `fill`, adapted to `object-fit: contain` since the real asset is a transparent cutout, not a rectangular stock photo); fake `#` LinkedIn/GitHub/email → the real ones from `profile`; capability/strip/ticker content → the existing `expertise`/`home` data (not re-typed).
+- `profile.availability` set to "Opportunities & collaboration" (previously `null`): the reference file the owner handed over explicitly bakes in "Available for Opportunities & collaboration" as hero content, so this reads as the owner setting that status, not me inventing it. This also means the live-dot indicator now shows in the shared `MainNav` on every other page, not just here.
+
+### A real bug found and fixed
+Scoping every reset selector under `.he-root` (e.g. `.he-root a { color: inherit }`) accidentally gave them higher CSS specificity than the component's own single-class rules (`.he-btn--dark { color: ... }`), since `<Link>` renders as `<a>`. Concretely: `.he-root a` = class + element = (0,1,1) beats `.he-btn--dark` = one class = (0,1,0). Result: the "Explore My Work" and "Start a conversation" buttons rendered with their text the same color as their own background (invisible). Fixed by wrapping only the reset selectors in `:where(.he-root)` (zero added specificity), which is the general fix — it was silently capable of breaking any styled link or button on the page, not just the two caught visually. Verified after the fix by reading computed `color`/`background` directly in headless Chrome, not just by eye.
+
+### Tested
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`: all pass. Home remains fully static (`○`) in the route list; no `new Date()`-in-server-component regression (the footer year is set in a `useEffect`, never during the server render pass).
+- Headless Chrome, production build: desktop (1440px), the exact 1120px breakpoint, tablet, and mobile (390px) — screenshots reviewed at each. No console errors, no network failures (checked via the CDP `Network` domain, not just visual inspection). Confirmed computed `color`/`background` on the previously-broken buttons post-fix.
+- Mobile menu button is present and functional at 390px (initially looked missing at thumbnail scale in a full-page screenshot; a tight nav-only crop confirmed it renders correctly).
+
+### Decisions flagged, not silently made
+- The reference design has no featured-projects section on the home page (the brief for this phase asked for an exact replica, so I did not add one back in). The previous design had one; it is gone from `/` now unless the owner asks for it back.
+- The reference design has no theme toggle and is a single light theme throughout (only the contact section is dark, by design, not via the site's dark-mode system). The global theme toggle no longer appears on `/` because the home page no longer renders the shared `Header`.
+
+### Remains
+- Owner to confirm the "Available for" status wording and whether it should also appear on other pages via `MainNav` (it now does).
+- Whether to reintroduce a projects showcase on the home page.
+- Six other pages (`/about`, `/projects`, `/skills`, `/experience`, `/resume`, `/contact`) are still on the two older design systems; this phase did not touch them.
+
+
+## Sitewide warm editorial theme (2026-12-08)
+
+Owner asked for the home page's colors and look on every page, and for every page to look more polished.
+
+### Changed files
+- `src/styles/globals.css`: base tokens and all `--ob-*` tokens remapped to the warm palette; dark-mode blocks removed; `--font-display/sans/serif/mono` now Fraunces/Inter/Inter/JetBrains Mono; `font-wide`/`font-semiwide` are Fraunces semibold; `--radius-control` 2px → 8px.
+- `src/styles/home-editorial.css`: `--he-*` tokens moved to `:root` so shared chrome can use them; added `.he-shell`, `.he-nav-spacer`, a sitewide heading rule (`main h1–h3` outside `.he-root`: Fraunces, sentence case), a more opaque scrolled nav, and phone-width nav rules.
+- `src/app/layout.tsx`: loads only Fraunces, Inter and JetBrains Mono; imports `home-editorial.css`; single `themeColor`.
+- `src/lib/theme.ts`: pins `data-theme="light"`.
+- `src/components/layout/Header.tsx`, `Footer.tsx`: rewritten as the home page's nav and footer, shared by every page. `HomeEditorial.tsx` no longer renders its own nav/footer.
+- `src/components/ui/{Button,TextField,Tag,PageHeader,SpecList}.tsx`: restyled to match.
+- Font variable swap in components (`--font-space-grotesk` → `--font-fraunces`, `--font-jakarta` → `--font-inter`); leftover green rgba glows → terracotta/amber; `SkillsHero` legend text; OG image colors; Experience and Resume page leads.
+
+### Errors and fixes
+- ESLint `react-hooks/set-state-in-effect` on the footer year and the close-menu-on-route-change effect: the year now uses `useSyncExternalStore` (server snapshot `null`), the menu closes by adjusting state during render.
+- Full-page screenshots showed blank sections: an artifact of scroll-driven `view()` animations in a tall capture, not a site bug (confirmed with viewport screenshots after scrolling).
+- Contact detail list overflowed at 320/360px (unbreakable email/URL in a fixed two-column grid): stacks below 420px and wraps anywhere.
+- Burger button clipped at 390px: compact contact button on phones, hidden below 360px (Contact stays in the menu).
+
+### Decisions
+- Dark mode removed: the reference design is light-only, and the owner asked for one theme everywhere.
+- Body text uses Inter everywhere (as on home) rather than a serif.

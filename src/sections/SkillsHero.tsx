@@ -36,7 +36,7 @@ export function SkillsHero({ description }: { description: string }) {
 
         <h1
           id="skills-title"
-          className="reveal mt-6 font-(family-name:--font-space-grotesk) text-[clamp(2rem,1rem+5.4vw,5.5rem)] leading-[0.94] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
+          className="reveal mt-6 font-(family-name:--font-fraunces) text-[clamp(2rem,1rem+5.4vw,5.5rem)] leading-[0.94] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
           style={revealDelay(100)}
         >
           The technologies
@@ -72,7 +72,7 @@ export function SkillsHero({ description }: { description: string }) {
           <li className="flex items-center gap-2.5">
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-(color:--ob-accent) bg-(--ob-accent)/10 px-2 py-0.5 whitespace-nowrap text-(color:--ob-accent)">
               <span aria-hidden className="size-1.5 rounded-full bg-(--ob-accent)" />
-              Emerald border
+              Accent border
             </span>
             Named in the stack of a project on this site
           </li>

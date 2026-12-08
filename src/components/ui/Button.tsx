@@ -4,13 +4,13 @@ import { cn, isInternalHref } from "@/lib/utils";
 type Variant = "primary" | "secondary";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-control border px-5 text-small font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-6 text-small font-medium transition-[color,background-color,border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
   primary:
-    "border-accent bg-accent text-on-accent hover:border-foreground hover:bg-foreground hover:text-background",
+    "border-foreground bg-foreground text-background shadow-[0_14px_30px_-16px_rgba(27,21,18,0.55)] hover:border-accent hover:bg-accent hover:text-on-accent",
   secondary:
-    "border-foreground text-foreground hover:bg-foreground hover:text-background",
+    "border-[rgba(27,21,18,0.2)] bg-[#fffaf3] text-foreground hover:border-foreground",
 };
 
 export function buttonClasses(variant: Variant = "primary", className?: string) {

@@ -16,7 +16,11 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <>
-      <PageHeader statement title="Where I’ve applied my skills." />
+      <PageHeader
+        statement
+        title="Where I’ve applied my skills."
+        lead="Internship, freelance and teaching roles, with the work done and the results from each."
+      />
       <TechnicalExperience />
       <LeadershipActivities />
       <Achievements />

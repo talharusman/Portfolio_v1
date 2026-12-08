@@ -15,7 +15,7 @@ export function ObsidianPage({
   return (
     <>
       <div aria-hidden className="noise-overlay" />
-      <div className={`obsidian relative isolate overflow-x-clip ${className ?? ""} bg-(--ob-bg) font-(family-name:--font-jakarta) text-(color:--ob-text) transition-colors duration-300 ease-(--ob-ease)`}>
+      <div className={`obsidian relative isolate overflow-x-clip ${className ?? ""} bg-(--ob-bg) font-(family-name:--font-inter) text-(color:--ob-text) transition-colors duration-300 ease-(--ob-ease)`}>
         <div aria-hidden className="obsidian-grid pointer-events-none absolute inset-0 -z-10" />
         <CtaGlow />
         {children}

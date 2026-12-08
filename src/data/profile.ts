@@ -11,7 +11,7 @@ export const profile = {
   email: "talharusman2004@gmail.com",
   // Availability indicator in the header. Set a short status (for example
   // "Open to opportunities") only when the owner confirms it; null hides it.
-  availability: null as string | null,
+  availability: "Opportunities & collaboration" as string | null,
   links: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/talharusman/" },
     { label: "GitHub", href: "https://github.com/talharusman" },

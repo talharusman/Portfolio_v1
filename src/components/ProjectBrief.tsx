@@ -36,7 +36,7 @@ function BriefForm({ scopes, email }: { scopes: string[]; email: string }) {
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-xl border border-(color:--ob-accent) bg-(--ob-accent)/10 p-5">
-        <p className="font-(family-name:--font-space-grotesk) text-xl font-bold text-(color:--ob-text)">
+        <p className="font-(family-name:--font-fraunces) text-xl font-bold text-(color:--ob-text)">
           Brief sent
         </p>
         <p className="mt-2 text-(color:--ob-muted)">
@@ -193,7 +193,7 @@ export function ProjectBrief({ scopes, email }: { scopes: string[]; email: strin
         type="button"
         onClick={open}
         aria-haspopup="dialog"
-        className="group mt-8 flex min-h-24 w-full items-center justify-between gap-4 rounded-xl bg-(--ob-accent) px-5 text-left text-(color:--ob-on-accent) transition-[transform,box-shadow] duration-300 ease-(--ob-ease) hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(20,158,126,0.7)] sm:min-h-28 sm:px-8"
+        className="group mt-8 flex min-h-24 w-full items-center justify-between gap-4 rounded-xl bg-(--ob-accent) px-5 text-left text-(color:--ob-on-accent) transition-[transform,box-shadow] duration-300 ease-(--ob-ease) hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(194,83,43,0.7)] sm:min-h-28 sm:px-8"
       >
         <span className="flex flex-col gap-1">
           <span
@@ -215,14 +215,14 @@ export function ProjectBrief({ scopes, email }: { scopes: string[]; email: strin
       <dialog
         ref={dialogRef}
         aria-labelledby="brief-title"
-        className="m-auto w-[min(calc(100%-2rem),40rem)] overscroll-contain rounded-2xl border border-(color:--ob-line) bg-(--ob-surface) p-0 font-(family-name:--font-jakarta) text-(color:--ob-text) shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+        className="m-auto w-[min(calc(100%-2rem),40rem)] overscroll-contain rounded-2xl border border-(color:--ob-line) bg-(--ob-surface) p-0 font-(family-name:--font-inter) text-(color:--ob-text) shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
       >
         <div className="flex items-start justify-between gap-4 border-b border-(color:--ob-line) px-6 py-5 sm:px-8">
           <div>
             <p className="font-(family-name:--font-jetbrains) text-[0.6875rem] font-medium tracking-[0.1em] text-(color:--ob-accent) uppercase">
               Project brief
             </p>
-            <h2 id="brief-title" className="mt-1 font-(family-name:--font-space-grotesk) text-2xl font-bold tracking-[-0.02em]">
+            <h2 id="brief-title" className="mt-1 font-(family-name:--font-fraunces) text-2xl font-bold tracking-[-0.02em]">
               Tell me what you’re building
             </h2>
           </div>

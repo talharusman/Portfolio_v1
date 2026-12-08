@@ -30,7 +30,11 @@ export default function ResumePage() {
 
   return (
     <>
-      <PageHeader statement title="My professional journey, at a glance." />
+      <PageHeader
+        statement
+        title="My professional journey, at a glance."
+        lead="Education, skills, projects and experience from my resume, with the PDF to download."
+      />
 
       <Container className="pb-12">
         {available ? (

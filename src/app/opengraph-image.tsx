@@ -17,13 +17,13 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F4F3EF",
-          color: "#0B0B0A",
+          background: "#FBF6EE",
+          color: "#1B1512",
           padding: 80,
-          borderLeft: "24px solid #0A6B5E",
+          borderLeft: "24px solid #C2532B",
         }}
       >
-        <div style={{ fontSize: 28, color: "#0A6B5E", letterSpacing: 2 }}>
+        <div style={{ fontSize: 28, color: "#C2532B", letterSpacing: 2 }}>
           PORTFOLIO
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

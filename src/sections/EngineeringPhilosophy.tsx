@@ -31,7 +31,7 @@ export function EngineeringPhilosophy() {
               <p className="relative font-(family-name:--font-jetbrains) text-sm font-medium text-(color:--ob-accent) tabular-nums">
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 className="relative mt-3 font-(family-name:--font-jakarta) text-lg leading-[1.08] sm:mt-4 sm:text-xl font-bold tracking-[-0.025em] text-balance text-(color:--ob-text) uppercase">
+              <h3 className="relative mt-3 font-(family-name:--font-inter) text-lg leading-[1.08] sm:mt-4 sm:text-xl font-bold tracking-[-0.025em] text-balance text-(color:--ob-text) uppercase">
                 {item.title}
               </h3>
               <p className="relative mt-2.5 max-w-[56ch] text-[0.9375rem] leading-[1.6] sm:mt-4 sm:text-base sm:leading-[1.65] text-(color:--ob-muted)">

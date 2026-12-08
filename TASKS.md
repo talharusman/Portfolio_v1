@@ -176,3 +176,23 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [ ] Metadata, Open Graph, `sitemap`, `robots`, favicon
 - [ ] Every link and button verified working
 - [ ] Production build passes, deployment notes in `README.md`
+
+## Home page: "warm editorial" redesign (owner-supplied reference file)
+- [x] Full port of the owner's `homepage.html` reference: nav (scroll-stuck state, mobile menu), hero (line-reveal headline, spotlight, portrait with floating tags), overview strip, tech ticker, capabilities (dark feature card + two light cards), dark contact section with copy-email, footer — all scoped under its own stylesheet so it can't affect any other page
+- [x] All copy/links wired to real data (`profile`, `home`, `expertise`) — no placeholder names, fake socials, or stock photos
+- [x] Fixed a CSS specificity bug that made two buttons' text invisible (see `DEVELOPMENT_LOG.md`)
+- [x] Verified: lint, tsc, build all pass; headless Chrome at 1440 / 1120 (exact breakpoint) / 820 / 390px, no console errors, no network failures
+- [ ] Owner to confirm: the "Available for / Opportunities & collaboration" status (now also visible on other pages' nav), and whether a projects showcase should be added back to the home page (the reference design doesn't have one)
+- [x] The other pages now use the home page's palette and type (see "Sitewide warm editorial theme" below)
+
+## Sitewide warm editorial theme (owner request: home page colors on every page)
+- [x] One palette and type system sitewide: paper `#FBF6EE`, ink `#1B1512`, terracotta accent (`#B0451F` for text/fills, passes 4.5:1); Fraunces headings, Inter body, JetBrains Mono labels. Both older token sets (`--background`… and `--ob-*`) remapped, so every page changed without per-page rewrites
+- [x] Dark mode and the theme toggle removed (the home design is light-only); theme script pins `data-theme="light"`
+- [x] Home nav and footer are now the shared site header/footer on every page (active-page marker, mobile menu closes on navigation)
+- [x] One heading rule sitewide (Fraunces, sentence case) replaces the older all-caps sans/Archivo headings
+- [x] Buttons (pill), form fields (rounded, focus ring), tags and the shared `PageHeader` (warm glow + paper grid, pill label) restyled; Experience and Resume headers gained a one-line factual lead
+- [x] Leftover green glows recoloured; Skills legend "Emerald border" renamed "Accent border"; contact detail list wraps instead of overflowing at 320–360px; phone nav fits at 320–430px
+- [x] Verified: lint, tsc, build pass; headless Chrome on all pages at 320/360/390/768/1024/1440px: zero horizontal overflow, nav on one row, no console errors; screenshots reviewed at 1440 and 390
+- [ ] Not verified: Safari, Firefox, real phones
+- [ ] `/design-system` page still lists the old token values; `DESIGN_SYSTEM.md` needs rewriting for the single system
+- [ ] Unused code left in place: `MainNav`, `ThemeToggle`, old home sections (`Hero`, `HeroPortrait`, `Capabilities`, `EngineeringOverview`, `FeaturedProjects`, `ProjectPreview`, `HeroSignals`), unused font exports in `src/lib/fonts.ts`

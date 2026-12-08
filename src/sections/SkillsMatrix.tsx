@@ -149,7 +149,7 @@ export function SkillsMatrix({
                 </p>
                 <h2
                   id={titleId}
-                  className="mt-3 font-(family-name:--font-space-grotesk) text-[clamp(1.625rem,1.1rem+1.8vw,2.5rem)] leading-[1] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
+                  className="mt-3 font-(family-name:--font-fraunces) text-[clamp(1.625rem,1.1rem+1.8vw,2.5rem)] leading-[1] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
                 >
                   {domain.title}
                 </h2>
@@ -249,7 +249,7 @@ export function SkillsMatrix({
               <p className="font-(family-name:--font-jetbrains) text-[0.6875rem] font-medium tracking-[0.08em] text-(color:--ob-accent) uppercase">
                 {`${pad(inspected.domainIndex + 1)} // ${domains[inspected.domainIndex].title}`}
               </p>
-              <p translate="no" className="mt-1 font-(family-name:--font-space-grotesk) text-xl font-bold text-(color:--ob-text)">
+              <p translate="no" className="mt-1 font-(family-name:--font-fraunces) text-xl font-bold text-(color:--ob-text)">
                 {inspected.skill.name}
               </p>
             </div>

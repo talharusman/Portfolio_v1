@@ -124,7 +124,7 @@ export function ProjectsExplorer({
           )
         ) : (
           <div className="mt-8 border-t border-(color:--ob-line) py-16">
-            <p className="font-(family-name:--font-space-grotesk) text-xl font-bold text-(color:--ob-text)">
+            <p className="font-(family-name:--font-fraunces) text-xl font-bold text-(color:--ob-text)">
               No projects match
             </p>
             <p className="mt-2 max-w-md text-(color:--ob-muted)">

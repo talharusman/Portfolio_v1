@@ -28,7 +28,7 @@ export function EditorialSection({ id, index, label, title, children }: Editoria
           </p>
           <h2
             id={`${id}-title`}
-            className="mt-4 font-(family-name:--font-jakarta) text-[1.625rem] sm:text-[clamp(1.75rem,1.2rem+2.2vw,2.5rem)] min-[900px]:text-[clamp(1.5rem,0.5rem+2.2vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
+            className="mt-4 font-(family-name:--font-inter) text-[1.625rem] sm:text-[clamp(1.75rem,1.2rem+2.2vw,2.5rem)] min-[900px]:text-[clamp(1.5rem,0.5rem+2.2vw,2.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-(color:--ob-text) uppercase wrap-break-word"
           >
             {title}
           </h2>

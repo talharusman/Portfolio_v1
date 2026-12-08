@@ -26,7 +26,7 @@ export function ProjectFlagshipCard({
           </span>
         </div>
 
-        <h2 className="mt-5 font-(family-name:--font-space-grotesk) text-3xl font-bold tracking-[-0.02em] text-balance text-(color:--ob-text) sm:text-4xl">
+        <h2 className="mt-5 font-(family-name:--font-fraunces) text-3xl font-bold tracking-[-0.02em] text-balance text-(color:--ob-text) sm:text-4xl">
           {project.title}
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-(color:--ob-muted) sm:text-lg">
@@ -76,7 +76,7 @@ export function ProjectFlagshipCard({
           <button
             type="button"
             onClick={onInspect}
-            className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-(--ob-accent) px-5 text-sm font-semibold text-(color:--ob-on-accent) transition-all duration-300 ease-(--ob-ease) hover:-translate-y-0.5 hover:bg-(--ob-accent-hover) hover:shadow-[0_14px_30px_-14px_rgba(20,158,126,0.8)]"
+            className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-(--ob-accent) px-5 text-sm font-semibold text-(color:--ob-on-accent) transition-all duration-300 ease-(--ob-ease) hover:-translate-y-0.5 hover:bg-(--ob-accent-hover) hover:shadow-[0_14px_30px_-14px_rgba(194,83,43,0.8)]"
           >
             Inspect architecture
             <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 ease-(--ob-ease) group-hover:translate-x-1 group-hover:-translate-y-1" />

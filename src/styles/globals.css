@@ -5,36 +5,19 @@
  * Owner palette is fixed; every other color is a mix of these three.
  */
 :root {
-  --background: #f4f3ef;
-  --foreground: #0b0b0a;
-  --accent: #0a6b5e;
-  --on-accent: #f4f3ef;
+  /* Warm editorial palette, shared with the home page (home-editorial.css). */
+  --background: #fbf6ee;
+  --foreground: #1b1512;
+  /* Terracotta, darkened from the home accent (#c2532b) to pass 4.5:1 as text. */
+  --accent: #b0451f;
+  --on-accent: #fff7ef;
 
-  --muted: color-mix(in srgb, var(--foreground) 62%, var(--background));
-  --rule: color-mix(in srgb, var(--foreground) 16%, var(--background));
-  --surface: color-mix(in srgb, var(--foreground) 4%, var(--background));
+  --muted: #5e4c41;
+  --rule: rgba(27, 21, 18, 0.14);
+  --surface: #f5ebdf;
 
   --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
   color-scheme: light;
-}
-
-/* Dark: explicit choice, or system preference when no choice is stored. */
-:root[data-theme="dark"] {
-  --background: #0b0b0a;
-  --foreground: #f4f3ef;
-  --accent: #18a389;
-  --on-accent: #0b0b0a;
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --background: #0b0b0a;
-    --foreground: #f4f3ef;
-    --accent: #18a389;
-    --on-accent: #0b0b0a;
-    color-scheme: dark;
-  }
 }
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -48,10 +31,10 @@
   --color-rule: var(--rule);
   --color-surface: var(--surface);
 
-  --font-display: var(--font-archivo), system-ui, sans-serif;
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Type scale. Display sizes are fluid; text sizes are fixed. */
   --text-display: clamp(2.75rem, 1.2rem + 7.2vw, 7.5rem);
@@ -94,7 +77,7 @@
   --container-page: 80rem;
   --container-measure: 42rem;
 
-  --radius-control: 2px;
+  --radius-control: 8px;
 }
 
 @layer base {
@@ -151,15 +134,15 @@
 /* Display lettering: Archivo at an expanded width. */
 @utility font-wide {
   font-family: var(--font-display);
-  font-stretch: 118%;
-  font-variation-settings: "wdth" 118;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* Slightly narrower display lettering for long uppercase headlines. */
 @utility font-semiwide {
   font-family: var(--font-display);
-  font-stretch: 106%;
-  font-variation-settings: "wdth" 106;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* Architectural grid: faint hairlines on a 40px module. */
@@ -370,67 +353,25 @@
  */
 @layer base {
   :root {
-    --ob-ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --ob-bg: #f4f7f5;
-    --ob-surface: #ffffff;
-    --ob-surface-2: #ebf0ed;
-    --ob-text: #0b1412;
-    --ob-muted: #475753;
-    --ob-meta: #6c7d78;
-    --ob-accent: #0f8a6d;
-    --ob-accent-hover: #0b6e57;
-    --ob-on-accent: #ffffff;
-    --ob-line: rgba(11, 20, 18, 0.09);
-    --ob-line-hover: rgba(15, 138, 109, 0.45);
-    --ob-grid-line: rgba(11, 20, 18, 0.045);
-    --ob-glow: rgba(15, 138, 109, 0.06);
-    --ob-reticle: rgba(11, 20, 18, 0.18);
-    --ob-glass: rgba(244, 247, 245, 0.85);
-    --ob-backlight: rgba(15, 138, 109, 0.22);
+    --ob-ease: cubic-bezier(0.22, 0.9, 0.28, 1);
+    --ob-bg: #fbf6ee;
+    --ob-surface: #fffaf3;
+    --ob-surface-2: #f5ebdf;
+    --ob-text: #1b1512;
+    --ob-muted: #4a3b33;
+    --ob-meta: #6f5c4d;
+    --ob-accent: #b0451f;
+    --ob-accent-hover: #933817;
+    --ob-on-accent: #fff7ef;
+    --ob-line: rgba(27, 21, 18, 0.12);
+    --ob-line-hover: rgba(194, 83, 43, 0.5);
+    --ob-grid-line: rgba(27, 21, 18, 0.045);
+    --ob-glow: rgba(194, 83, 43, 0.08);
+    --ob-reticle: rgba(27, 21, 18, 0.2);
+    --ob-glass: rgba(251, 246, 238, 0.85);
+    --ob-backlight: rgba(217, 154, 62, 0.28);
     --ob-card-shadow:
-      0 10px 30px -10px rgba(11, 20, 18, 0.06), 0 1px 3px rgba(11, 20, 18, 0.04);
-  }
-
-  :root[data-theme="dark"] {
-    --ob-bg: #090d0c;
-    --ob-surface: #111716;
-    --ob-surface-2: #161e1c;
-    --ob-text: #f4f7f6;
-    --ob-muted: #8e9d99;
-    --ob-meta: #5c6b67;
-    --ob-accent: #149e7e;
-    --ob-accent-hover: #19b591;
-    --ob-on-accent: #07120f;
-    --ob-line: rgba(255, 255, 255, 0.08);
-    --ob-line-hover: rgba(20, 158, 126, 0.45);
-    --ob-grid-line: rgba(255, 255, 255, 0.03);
-    --ob-glow: rgba(20, 158, 126, 0.08);
-    --ob-reticle: rgba(255, 255, 255, 0.18);
-    --ob-glass: rgba(9, 13, 12, 0.85);
-    --ob-backlight: rgba(20, 158, 126, 0.38);
-    --ob-card-shadow: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-      --ob-bg: #090d0c;
-      --ob-surface: #111716;
-      --ob-surface-2: #161e1c;
-      --ob-text: #f4f7f6;
-      --ob-muted: #8e9d99;
-      --ob-meta: #5c6b67;
-      --ob-accent: #149e7e;
-      --ob-accent-hover: #19b591;
-      --ob-on-accent: #07120f;
-      --ob-line: rgba(255, 255, 255, 0.08);
-      --ob-line-hover: rgba(20, 158, 126, 0.45);
-      --ob-grid-line: rgba(255, 255, 255, 0.03);
-      --ob-glow: rgba(20, 158, 126, 0.08);
-      --ob-reticle: rgba(255, 255, 255, 0.18);
-      --ob-glass: rgba(9, 13, 12, 0.85);
-      --ob-backlight: rgba(20, 158, 126, 0.38);
-      --ob-card-shadow: none;
-    }
+      0 1px 2px rgba(27, 21, 18, 0.05), 0 18px 40px -22px rgba(27, 21, 18, 0.18);
   }
 }
 
@@ -464,22 +405,7 @@
   animation: rise-in 360ms var(--ob-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
-/* About page, dark mode: a deeper charcoal canvas and a slightly cooler emerald. */
+/* About page hook (kept as a no-op class; the site has a single theme). */
 @utility about-obsidian {
-  :root[data-theme="dark"] & {
-    --ob-bg: #060908;
-    --ob-surface: #0c1210;
-    --ob-surface-2: #0f1613;
-    --ob-text: #f3f4f6;
-    --ob-muted: #9ca3af;
-    --ob-meta: #6b7280;
-    --ob-accent: #10b981;
-    --ob-accent-hover: #34d399;
-    --ob-on-accent: #060908;
-    --ob-line: rgba(255, 255, 255, 0.07);
-    --ob-line-hover: rgba(16, 185, 129, 0.35);
-    --ob-grid-line: rgba(255, 255, 255, 0.03);
-    --ob-glow: rgba(16, 185, 129, 0.08);
-    --ob-backlight: rgba(16, 185, 129, 0.3);
-  }
+  isolation: isolate;
 }

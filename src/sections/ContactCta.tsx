@@ -11,7 +11,7 @@ const display = (href: string) =>
   href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 const bracket =
-  "pointer-events-none absolute size-3 border-(color:--ob-accent) opacity-40 transition-all duration-300 ease-(--ob-ease) group-hover:size-5 group-hover:opacity-100 group-hover:drop-shadow-[0_0_6px_rgba(20,158,126,0.8)]";
+  "pointer-events-none absolute size-3 border-(color:--ob-accent) opacity-40 transition-all duration-300 ease-(--ob-ease) group-hover:size-5 group-hover:opacity-100 group-hover:drop-shadow-[0_0_6px_rgba(194,83,43,0.8)]";
 
 /** With `briefScopes`, the banner opens the project brief modal instead of linking to /contact. */
 export function ContactCta({ briefScopes }: { briefScopes?: string[] } = {}) {
@@ -44,14 +44,14 @@ export function ContactCta({ briefScopes }: { briefScopes?: string[] } = {}) {
   return (
     <section
       aria-labelledby="cta-title"
-      className="obsidian relative overflow-hidden bg-(--ob-bg) font-(family-name:--font-jakarta) text-(color:--ob-text)"
+      className="obsidian relative overflow-hidden bg-(--ob-bg) font-(family-name:--font-inter) text-(color:--ob-text)"
     >
 
       <Container className="scroll-reveal relative py-20 lg:py-24">
         <div className="grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
           <h2
             id="cta-title"
-            className="font-(family-name:--font-space-grotesk) text-[clamp(2.25rem,0.8rem+5.4vw,5.25rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase lg:col-span-7 lg:text-[clamp(2.25rem,min(0.8rem+5vw,10svh),5.25rem)]"
+            className="font-(family-name:--font-fraunces) text-[clamp(2.25rem,0.8rem+5.4vw,5.25rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase lg:col-span-7 lg:text-[clamp(2.25rem,min(0.8rem+5vw,10svh),5.25rem)]"
           >
             {headline}
           </h2>
@@ -65,7 +65,7 @@ export function ContactCta({ briefScopes }: { briefScopes?: string[] } = {}) {
         ) : (
         <Link
           href="/contact"
-          className="group mt-8 flex min-h-24 items-center justify-between gap-4 rounded-xl bg-(--ob-accent) px-5 text-(color:--ob-on-accent) transition-all duration-300 ease-(--ob-ease) hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(20,158,126,0.7)] sm:min-h-28 sm:px-8"
+          className="group mt-8 flex min-h-24 items-center justify-between gap-4 rounded-xl bg-(--ob-accent) px-5 text-(color:--ob-on-accent) transition-all duration-300 ease-(--ob-ease) hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(194,83,43,0.7)] sm:min-h-28 sm:px-8"
         >
           <span className="flex flex-col gap-1">
             <span

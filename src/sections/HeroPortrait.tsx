@@ -67,7 +67,7 @@ export function HeroPortrait() {
               aria-hidden
               translate="no"
               style={{ animationDelay: chip.delay }}
-              className={`animate-float absolute hidden items-center gap-2 rounded-lg border border-(color:--ob-line) bg-(--ob-surface)/85 px-3 py-1.5 font-(family-name:--font-jetbrains) text-xs font-medium text-(color:--ob-text) shadow-[0_10px_30px_-12px_rgba(20,158,126,0.6)] backdrop-blur-[8px] lg:flex ${chip.className}`}
+              className={`animate-float absolute hidden items-center gap-2 rounded-lg border border-(color:--ob-line) bg-(--ob-surface)/85 px-3 py-1.5 font-(family-name:--font-jetbrains) text-xs font-medium text-(color:--ob-text) shadow-[0_10px_30px_-12px_rgba(194,83,43,0.6)] backdrop-blur-[8px] lg:flex ${chip.className}`}
             >
               <span className="size-1.5 rounded-full bg-(--ob-accent)" />
               {chip.label}

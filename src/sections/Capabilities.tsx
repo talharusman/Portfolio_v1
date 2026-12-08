@@ -5,7 +5,7 @@ import { expertise } from "@/data/expertise";
 const icons = [BrainCircuit, Layers, Database];
 
 const bracket =
-  "pointer-events-none absolute size-3 border-(--ob-accent) opacity-40 transition-all duration-300 ease-(--ob-ease) group-hover:size-5 group-hover:opacity-100 group-hover:drop-shadow-[0_0_6px_rgba(20,158,126,0.8)]";
+  "pointer-events-none absolute size-3 border-(--ob-accent) opacity-40 transition-all duration-300 ease-(--ob-ease) group-hover:size-5 group-hover:opacity-100 group-hover:drop-shadow-[0_0_6px_rgba(194,83,43,0.8)]";
 
 export function Capabilities() {
   return (
@@ -17,7 +17,7 @@ export function Capabilities() {
         <div className="mt-4 flex items-center gap-6">
           <h2
             id="capabilities-title"
-            className="min-w-0 font-(family-name:--font-space-grotesk) text-[clamp(1.75rem,1.1rem+2.6vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word md:shrink-0"
+            className="min-w-0 font-(family-name:--font-fraunces) text-[clamp(1.75rem,1.1rem+2.6vw,3.25rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word md:shrink-0"
           >
             Engineering capabilities
           </h2>

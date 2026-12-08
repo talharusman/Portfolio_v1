@@ -15,10 +15,10 @@ export function SpecList({ items, className }: SpecListProps) {
       {items.map(({ term, detail }, index) => (
         <div
           key={`${term}-${index}`}
-          className="grid grid-cols-[7.25rem_1fr] items-baseline gap-4 py-3 sm:grid-cols-[8rem_1fr]"
+          className="grid grid-cols-1 items-baseline gap-x-4 gap-y-1 py-3 min-[420px]:grid-cols-[7.25rem_1fr] sm:grid-cols-[8rem_1fr]"
         >
           <dt className="font-mono text-label text-muted">{term}</dt>
-          <dd className="min-w-0">{detail}</dd>
+          <dd className="min-w-0 [overflow-wrap:anywhere]">{detail}</dd>
         </div>
       ))}
     </dl>

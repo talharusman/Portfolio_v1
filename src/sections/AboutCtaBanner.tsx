@@ -35,7 +35,7 @@ export function AboutCtaBanner({
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href={primary.href}
-              className={`${button} bg-(--ob-accent) text-(color:--ob-on-accent) hover:-translate-y-0.5 hover:bg-(--ob-accent-hover) hover:shadow-[0_14px_30px_-14px_rgba(20,158,126,0.8)]`}
+              className={`${button} bg-(--ob-accent) text-(color:--ob-on-accent) hover:-translate-y-0.5 hover:bg-(--ob-accent-hover) hover:shadow-[0_14px_30px_-14px_rgba(194,83,43,0.8)]`}
             >
               {primary.label}
               <ArrowRight

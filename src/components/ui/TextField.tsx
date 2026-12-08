@@ -9,11 +9,11 @@ type FieldProps = {
 };
 
 const control =
-  "block w-full rounded-control border bg-background px-3 py-2.5 text-body text-foreground placeholder:text-muted focus-visible:border-accent focus-visible:outline-offset-0";
+  "block w-full rounded-xl border bg-[#fffaf3] px-4 py-3 text-body text-foreground shadow-[inset_0_1px_2px_rgba(27,21,18,0.04)] transition-[border-color,box-shadow] duration-200 placeholder:text-muted hover:border-foreground/40 focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_rgba(194,83,43,0.14)] focus-visible:outline-none";
 
 // Errors never rely on color alone: heavier border, icon and an "Error:" prefix.
 const controlState = (error?: string) =>
-  error ? "border-2 border-foreground" : "border-muted";
+  error ? "border-2 border-foreground" : "border-[rgba(27,21,18,0.22)]";
 
 function Shell({
   id,

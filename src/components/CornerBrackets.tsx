@@ -1,5 +1,5 @@
 const accent =
-  "pointer-events-none absolute size-3 border-(--ob-accent) opacity-40 transition-all duration-300 ease-(--ob-ease) group-hover:size-5 group-hover:opacity-100 group-hover:drop-shadow-[0_0_6px_rgba(20,158,126,0.8)]";
+  "pointer-events-none absolute size-3 border-(--ob-accent) opacity-40 transition-all duration-300 ease-(--ob-ease) group-hover:size-5 group-hover:opacity-100 group-hover:drop-shadow-[0_0_6px_rgba(194,83,43,0.8)]";
 
 const reticle =
   "pointer-events-none absolute size-2 border-(--ob-reticle) transition-colors duration-200 ease-out group-hover:border-(--ob-accent)";

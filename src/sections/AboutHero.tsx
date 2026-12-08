@@ -9,7 +9,7 @@ export function AboutHero() {
   return (
     <section aria-labelledby="about-title" className="relative overflow-x-clip">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/2 right-0 size-[28rem] -translate-y-1/2 rounded-full bg-[rgba(16,185,129,0.12)] blur-[120px]" />
+        <div className="absolute top-1/2 right-0 size-[28rem] -translate-y-1/2 rounded-full bg-[rgba(217,154,62,0.12)] blur-[120px]" />
       </div>
       <Container className="relative grid max-w-[75rem] grid-cols-[minmax(0,1fr)] items-center gap-x-10 gap-y-9 py-10 sm:gap-y-12 sm:py-14 md:grid-cols-12 md:py-[clamp(1.25rem,7vh,5rem)]">
         <div className="min-w-0 md:col-span-7">
@@ -25,7 +25,7 @@ export function AboutHero() {
           </p>
           <h1
             id="about-title"
-            className="reveal mt-5 font-(family-name:--font-jakarta) text-[1.75rem] sm:mt-6 sm:text-[clamp(1.875rem,0.7rem+5.2vw,4.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-(color:--ob-text) uppercase wrap-break-word md:text-[clamp(1.75rem,min(1rem+3vw,7vh),3.75rem)]"
+            className="reveal mt-5 font-(family-name:--font-inter) text-[1.75rem] sm:mt-6 sm:text-[clamp(1.875rem,0.7rem+5.2vw,4.5rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance text-(color:--ob-text) uppercase wrap-break-word md:text-[clamp(1.75rem,min(1rem+3vw,7vh),3.75rem)]"
             style={revealDelay(100)}
           >
             {headline}

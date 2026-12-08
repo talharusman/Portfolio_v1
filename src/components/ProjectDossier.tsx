@@ -79,13 +79,13 @@ export function ProjectDossier({
         className="page-in absolute inset-0 bg-black/50 backdrop-blur-sm"
       />
 
-      <div className="drawer-in absolute inset-y-0 right-0 flex w-full max-w-xl flex-col overflow-y-auto border-l border-(color:--ob-line) bg-(--ob-bg) font-(family-name:--font-jakarta) text-(color:--ob-text) shadow-2xl">
+      <div className="drawer-in absolute inset-y-0 right-0 flex w-full max-w-xl flex-col overflow-y-auto border-l border-(color:--ob-line) bg-(--ob-bg) font-(family-name:--font-inter) text-(color:--ob-text) shadow-2xl">
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-(color:--ob-line) bg-(--ob-bg) px-6 py-6 sm:px-8">
           <div className="min-w-0">
             <p className="font-(family-name:--font-jetbrains) text-[0.6875rem] font-medium tracking-[0.08em] text-(color:--ob-accent) uppercase">
               System architecture dossier
             </p>
-            <h2 className="mt-2 font-(family-name:--font-space-grotesk) text-2xl font-bold tracking-[-0.02em] text-balance">
+            <h2 className="mt-2 font-(family-name:--font-fraunces) text-2xl font-bold tracking-[-0.02em] text-balance">
               {project.title}
             </h2>
             <p className="mt-1 font-(family-name:--font-jetbrains) text-xs font-medium text-(color:--ob-muted) uppercase">

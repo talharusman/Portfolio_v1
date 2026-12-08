@@ -27,7 +27,7 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="reveal mt-6 font-(family-name:--font-space-grotesk) text-[clamp(1.875rem,0.7rem+5.6vw,5rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word md:text-[clamp(2.25rem,min(1rem+3.8vw,7vh),4.75rem)]"
+            className="reveal mt-6 font-(family-name:--font-fraunces) text-[clamp(1.875rem,0.7rem+5.6vw,5rem)] leading-[0.95] font-bold tracking-[-0.04em] text-balance text-(color:--ob-text) uppercase wrap-break-word md:text-[clamp(2.25rem,min(1rem+3.8vw,7vh),4.75rem)]"
             style={revealDelay(100)}
           >
             {headline}
@@ -45,7 +45,7 @@ export function Hero() {
             <div className="flex gap-3 lg:contents">
             <Link
               href="/projects"
-              className={`${button} bg-(--ob-accent) text-(color:--ob-on-accent) hover:-translate-y-0.5 hover:bg-(--ob-accent-hover) hover:shadow-[0_14px_30px_-14px_rgba(20,158,126,0.8)]`}
+              className={`${button} bg-(--ob-accent) text-(color:--ob-on-accent) hover:-translate-y-0.5 hover:bg-(--ob-accent-hover) hover:shadow-[0_14px_30px_-14px_rgba(194,83,43,0.8)]`}
             >
               Explore My Work
             </Link>

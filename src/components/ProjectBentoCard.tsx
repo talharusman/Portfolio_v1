@@ -39,7 +39,7 @@ export function ProjectBentoCard({
       </div>
 
       <div className="flex flex-1 flex-col gap-3 px-5 pt-5 pb-6 sm:px-6">
-        <h3 className="font-(family-name:--font-space-grotesk) text-xl font-bold tracking-[-0.01em] text-(color:--ob-text)">
+        <h3 className="font-(family-name:--font-fraunces) text-xl font-bold tracking-[-0.01em] text-(color:--ob-text)">
           {project.title}
         </h3>
         <p className="line-clamp-3 text-sm leading-relaxed text-(color:--ob-muted)">

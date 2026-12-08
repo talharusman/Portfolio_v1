@@ -18,7 +18,7 @@ export function ProjectLedgerRow({
       </span>
 
       <div className="min-w-0">
-        <p className="truncate font-(family-name:--font-space-grotesk) text-base font-bold text-(color:--ob-text)">
+        <p className="truncate font-(family-name:--font-fraunces) text-base font-bold text-(color:--ob-text)">
           {project.title}
         </p>
         <p className="mt-0.5 truncate text-xs text-(color:--ob-muted) sm:hidden">
