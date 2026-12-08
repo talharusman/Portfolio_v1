@@ -217,3 +217,10 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] All figures from data: projects (6), roles (3), technologies (count from `skills.ts`), LeetCode 400+. The reference's "25+ projects / 3+ years / 12+ technologies", 2022–2024 timeline, "Computer Science & Engineering", hobbies, invented beliefs and the made-up quote were replaced with resume and `about.ts` content (the quote is the owner's own About headline)
 - [x] Verified: lint, tsc, build; no overflow 320–1440px; headline in three lines at 1280–1920px; screenshots at 1440 and 390
 - [ ] Old About sections (`AboutHero`, `AboutBackground`, `EngineeringPhilosophy`, `AreasOfInterest`, `BeyondDevelopment`) are no longer rendered; `AboutCtaBanner` is still used by Projects/Skills
+
+## Projects page redesign (owner-supplied reference)
+- [x] `/projects` rebuilt from the owner's layout: hero with stacked frames, featured project, filterable grid (empty state), three-phase process, closing card. New `ProjectsGrid` (client filter) and `ProjectFlowShot` (window showing a project's real architecture layers, standing in for screenshots)
+- [x] Real content only: the reference's seven sample projects, "42% / 120ms / 3×" metrics, "Live in production" and `#` Live/Code links were replaced by the six real projects; featured metrics are the Bank Alfalah resume figures (5,000 examples, eval loss 0.1885, perplexity 1.2074); Code/Live links show only when `repoUrl`/`liveUrl` are set (none yet)
+- [x] Verified: lint, tsc, build; no overflow 320–1920px; card diagrams never clipped mid-line; headline in two lines on desktop
+- [ ] The `?category=` URL filter from the old page is gone (filtering is client state now); old `ProjectsHero`, `ProjectsExplorer`, `FilteredProjectsExplorer` and the bento/ledger/dossier components are no longer rendered
+- [ ] Real screenshots would replace the architecture windows once the owner supplies them

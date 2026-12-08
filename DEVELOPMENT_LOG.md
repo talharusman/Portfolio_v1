@@ -463,3 +463,7 @@ Owner asked for the home page's colors and look on every page, and for every pag
 ## About page redesign (2026-12-08)
 - New `src/styles/about-page.css` (`ab-`), rewritten `src/app/about/page.tsx`; root carries `cp-root ab-root` to reuse the Contact page's shared pieces and reveal effect.
 - Fix: headline wrapped into five lines (15ch cap at a large size); removed the cap and set `clamp(2.4rem, 4.4vw, 4rem)`.
+
+## Projects page redesign (2026-12-08)
+- New `src/styles/projects-page.css` (`pj-`), `src/components/ProjectsGrid.tsx`, `src/components/ProjectFlowShot.tsx`; rewritten `src/app/projects/page.tsx` (now fully static). Reuses `contact-page.css` and `about-page.css`.
+- Fixes: headline wrapped to three/four lines (`.cp-hero h1` 16ch cap from the Contact styles; removed on this page, wider headline column); card diagrams were cut mid-node (compact view shows three layers, one node each).
