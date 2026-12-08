@@ -211,3 +211,9 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] Removed from the reference: the fake timed "Message sent" toast, `/privacy` links (no such page), placeholder `example.com` email, "Remote friendly" tag and "available worldwide" line
 - [ ] Owner to confirm the FAQ answers. I rewrote two of them to avoid claims I couldn't verify: the reference's "2–4 weeks / 6–10 weeks" timelines and "I regularly work with international teams"
 - [x] Verified: lint, tsc, build; no overflow 320–1440px; contact cards never clipped (two-line wrap only at 320px); floating tags never cover form controls
+
+## About page redesign (owner-supplied reference)
+- [x] `/about` rebuilt from the owner's layout: hero with portrait card, facts and floating tags; stats; story with pull quote; principles; journey timeline; toolkit; education and leadership cards; closing card. Reuses `contact-page.css` plus `about-page.css`; site colors; real portrait
+- [x] All figures from data: projects (6), roles (3), technologies (count from `skills.ts`), LeetCode 400+. The reference's "25+ projects / 3+ years / 12+ technologies", 2022–2024 timeline, "Computer Science & Engineering", hobbies, invented beliefs and the made-up quote were replaced with resume and `about.ts` content (the quote is the owner's own About headline)
+- [x] Verified: lint, tsc, build; no overflow 320–1440px; headline in three lines at 1280–1920px; screenshots at 1440 and 390
+- [ ] Old About sections (`AboutHero`, `AboutBackground`, `EngineeringPhilosophy`, `AreasOfInterest`, `BeyondDevelopment`) are no longer rendered; `AboutCtaBanner` is still used by Projects/Skills
