@@ -1,0 +1,3 @@
+# The content API in backend/ is a separate Node service, deployed on its own
+# host (see backend/README.md). The Vercel project is only the Next.js site.
+backend/
