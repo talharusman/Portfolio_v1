@@ -2,8 +2,6 @@
 
 Personal portfolio of Talha Rusman, Full-Stack Developer | AI Engineer. Built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
-> Work in progress. See `TASKS.md` for current status.
-
 ## Getting started
 
 ```bash
@@ -50,6 +48,28 @@ public/          images, project screenshots, resume PDF
 - `DEVELOPMENT_LOG.md`: history, decisions, errors and fixes
 - `CLAUDE.md`: guidance for Claude Code
 
-## Deployment
+## Admin panel and content backend
 
-Not configured yet. Deployment notes will be added in the final phase.
+All site content (profile, pages, experience, skills, projects) can be edited at `/admin`. The admin panel talks to a separate Express + MongoDB service in `backend/` (its own `package.json`); see [`backend/README.md`](backend/README.md) for setup. Without a backend the site uses the content in `src/data`, so it works either way.
+
+## Deploying to Vercel
+
+The Next.js site deploys to Vercel as-is (framework preset: Next.js, no `vercel.json` needed). The `backend/` folder is excluded from the upload by `.vercelignore`; host it separately.
+
+1. Import the repository in Vercel. Build command `next build`, output handled automatically, Node 20 or newer.
+2. Set environment variables in **Project → Settings → Environment Variables** as needed:
+
+| Variable | Needed for | Notes |
+|---|---|---|
+| `SITE_URL` | Custom domain | e.g. `https://yourdomain.com`. Without it, Vercel's production domain is used for canonical URLs, sitemap and social previews. |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL` | Contact form | Without them the form stays disabled and points visitors to email. `CONTACT_FROM_EMAIL` is optional. |
+| `BACKEND_URL` | Admin-edited content | URL of the deployed backend, e.g. `https://portfolio-api.example.com`. Leave unset to use `src/data`. |
+| `NEXT_PUBLIC_BACKEND_URL` | `/admin` | Same URL; exposed to the browser. Changing it needs a redeploy. |
+| `REVALIDATE_SECRET` | Live updates after admin saves | Must equal `REVALIDATE_SECRET` in the backend's environment. |
+
+3. On the backend host, set `FRONTEND_ORIGIN` and `FRONTEND_URL` to the Vercel site URL (custom domain if you have one) so CORS and refresh-after-save work.
+4. Deploy, then check `/`, `/projects`, `/contact` and `/admin`.
+
+Notes:
+- The contact form's rate limit is in memory per server instance; on Vercel it limits each instance separately (the honeypot and validation still apply).
+- Remote photos on the Expertise and Experience pages come from `images.unsplash.com` and are optimized by Next.js (counts toward Vercel image optimization usage).
