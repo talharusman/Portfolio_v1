@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Pages check for public/resume/resume.pdf at request time (pages rendered on
+  // demand, e.g. a project added in /admin). Serverless functions on Vercel
+  // don't include public/ by default, so trace the resume folder into them.
+  outputFileTracingIncludes: {
+    "/**": ["./public/resume/**/*"],
+  },
   images: {
     // Decorative stock photography on the Expertise page (owner-supplied design).
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
