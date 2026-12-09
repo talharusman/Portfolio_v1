@@ -48,7 +48,7 @@ function Login({ onSignedIn }: { onSignedIn: (email: string) => void }) {
   }
 
   return (
-    <main className="adm-login">
+    <div className="adm-login">
       <form onSubmit={submit} className="adm-card adm-login-card" noValidate>
         <h1 className="adm-h1">Admin sign in</h1>
         <p className="adm-muted">Edit the content of your portfolio.</p>
@@ -68,7 +68,7 @@ function Login({ onSignedIn }: { onSignedIn: (email: string) => void }) {
           <p className="adm-error">NEXT_PUBLIC_BACKEND_URL is not set, so the panel can’t reach the backend. See README.</p>
         ) : null}
       </form>
-    </main>
+    </div>
   );
 }
 
@@ -345,7 +345,7 @@ export function AdminApp() {
 
   const nav = useMemo(() => sections.map((s) => s.key), [sections]);
 
-  if (signedIn === null) return <main className="adm-login"><p className="adm-muted">Loading…</p></main>;
+  if (signedIn === null) return <div className="adm-login"><p className="adm-muted">Loading…</p></div>;
   if (!signedIn)
     return (
       <Login
@@ -387,7 +387,7 @@ export function AdminApp() {
           <button type="button" className="adm-link" onClick={signOut}>Sign out</button>
         </div>
       </aside>
-      <main className="adm-main">
+      <div className="adm-main">
         {view.kind === "section" ? (
           <SectionEditor key={view.key} sectionKey={view.key} onAuthError={signOut} />
         ) : view.kind === "projects" ? (
@@ -395,7 +395,7 @@ export function AdminApp() {
         ) : (
           <ProjectEditor key={view.slug ?? "new"} slug={view.slug} onDone={() => setView({ kind: "projects" })} onAuthError={signOut} />
         )}
-      </main>
+      </div>
     </div>
   );
 }

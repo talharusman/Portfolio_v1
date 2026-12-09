@@ -69,10 +69,20 @@ export function HeaderView({
     setMenuPath(pathname);
     setMenuOpen(false);
   }
+  const burgerRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    // Escape closes the menu and returns focus to the menu button.
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        burgerRef.current?.focus();
+      }
+    }
+    if (menuOpen) window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -86,8 +96,10 @@ export function HeaderView({
 
       <header className={`he-nav ${stuck || menuOpen ? "he-is-stuck" : ""}`}>
         <div className="he-nav__inner he-container">
-          <Link className="he-brand" href="/" aria-label={`${profile.name}, home`}>
-            <span className="he-brand__mark">{initials}</span>
+          <Link className="he-brand" href="/">
+            <span className="he-brand__mark" aria-hidden>
+              {initials}
+            </span>
             <span className="he-brand__text">
               <strong>{profile.name}</strong>
               <em>Full-Stack / AI</em>
@@ -130,6 +142,7 @@ export function HeaderView({
             </Link>
             <button
               type="button"
+              ref={burgerRef}
               className={`he-burger ${menuOpen ? "he-is-open" : ""}`}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}

@@ -235,7 +235,7 @@ export function HomeEditorial(props: Props) {
   return (
     <div ref={rootRef} className="he-root">
       {/* ============================ HERO ============================ */}
-      <main>
+      <div>
         <section className={`he-hero ${heroReady ? "he-is-ready" : ""}`}>
           <div className="he-hero__bg">
             <div ref={spotRef} className="he-hero__spot" />
@@ -354,7 +354,10 @@ export function HomeEditorial(props: Props) {
         </section>
 
         {/* ============================ OVERVIEW STRIP ============================ */}
-        <section className="he-strip" aria-label="Core capabilities">
+        <section className="he-strip" aria-labelledby="he-strip-title">
+          <h2 id="he-strip-title" className="he-sr">
+            Core capabilities
+          </h2>
           <div className="he-strip__grid he-container">
             {props.overview.map((item, index) => (
               <div key={item.title} className="he-strip__item" data-he-reveal style={{ ["--he-d" as string]: `${index * 110}ms` }}>
@@ -501,7 +504,7 @@ export function HomeEditorial(props: Props) {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
     </div>
   );
