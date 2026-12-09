@@ -1731,3 +1731,10 @@ main h3:not(:where(.he-root *)) {
     grid-template-columns: 1fr;
   }
 }
+
+/* Small phones: the four overview items don't fit two per row. */
+@media (max-width: 420px) {
+  .he-strip__grid {
+    grid-template-columns: 1fr;
+  }
+}

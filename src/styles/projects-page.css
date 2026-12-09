@@ -573,3 +573,8 @@
     left: 39px;
   }
 }
+
+/* Grid columns may never grow past the screen because of long content. */
+.pj-hero-top > * {
+  min-width: 0;
+}

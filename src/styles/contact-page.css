@@ -987,3 +987,9 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Long single words in big headings wrap instead of running off small screens. */
+.cp-root h1,
+.cp-root h2 {
+  overflow-wrap: break-word;
+}

@@ -630,3 +630,10 @@
     display: none;
   }
 }
+
+/* Small phones: long project names (e.g. "Recommendation") must fit. */
+@media (max-width: 420px) {
+  .cs-root h1 {
+    font-size: 2rem;
+  }
+}

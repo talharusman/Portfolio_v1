@@ -390,3 +390,13 @@
     padding: 20px 10px;
   }
 }
+
+/* Small phones: three stat cards don't fit on one row; wrap to two. */
+@media (max-width: 480px) {
+  .ex-stat-row {
+    flex-wrap: wrap;
+  }
+  .ex-stat {
+    flex: 1 1 calc(50% - 6px);
+  }
+}
