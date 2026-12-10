@@ -13,6 +13,9 @@ export type ExperienceEntryData = {
   contributions: string[] | Todo;
 };
 
+
+
+
 // Technical experience, from the owner's resume PDF (public/resume/resume.pdf),
 // most recent start date first. Figures are the owner's own; do not edit them
 // without checking the resume.
@@ -20,7 +23,7 @@ export const technicalExperience: ExperienceEntryData[] = [
   {
 
 
-    
+
     organization: "Bank Alfalah Limited",
     position: "AI/ML Intern, IT Big Data Department",
     period: "Jun 2026 – Jul 2026",
