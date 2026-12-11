@@ -16,6 +16,9 @@ export type ExperienceEntryData = {
 
 
 
+
+
+
 // Technical experience, from the owner's resume PDF (public/resume/resume.pdf),
 // most recent start date first. Figures are the owner's own; do not edit them
 // without checking the resume.
