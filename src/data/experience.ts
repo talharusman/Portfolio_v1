@@ -18,6 +18,9 @@ export type ExperienceEntryData = {
 // without checking the resume.
 export const technicalExperience: ExperienceEntryData[] = [
   {
+
+
+    
     organization: "Bank Alfalah Limited",
     position: "AI/ML Intern, IT Big Data Department",
     period: "Jun 2026 – Jul 2026",
