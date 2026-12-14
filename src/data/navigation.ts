@@ -1,5 +1,8 @@
 export type NavItem = { label: string; href: string };
 
+
+
+
 export const navigation: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
@@ -9,3 +12,7 @@ export const navigation: NavItem[] = [
   { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
+
+
+
+
