@@ -5,26 +5,29 @@ import {
   type EditorialContactLink,
   type EditorialOverviewItem,
 } from "@/components/home-editorial/HomeEditorial";
+import { mergeHomeContent } from "@/data/home";
+import type { SiteContent } from "@/data/site-content";
 import { getSiteContent } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
-// Number labels and icons for the capability cards, in `expertise` order.
-const capabilityDetails: Pick<EditorialCapability, "numberLabel" | "icon">[] = [
-  { numberLabel: "01 / AI", icon: "ai" },
-  { numberLabel: "02 / FULL-STACK", icon: "stack" },
-  { numberLabel: "03 / DATA", icon: "data" },
-];
+const capabilityIcons: EditorialCapability["icon"][] = ["ai", "stack", "data"];
+const overviewIcons: EditorialOverviewItem["icon"][] = ["stack", "ai", "backend", "app"];
 
 export default async function Home() {
-  const { home, expertise, profile, navigation, resume } = await getSiteContent();
+  const content = await getSiteContent();
+  return <HomeContent content={content} />;
+}
 
-  // Facts only: name, title, links and school come from the owner's data files.
+function HomeContent({ content }: { content: SiteContent }) {
+  const { expertise, profile, resume } = content;
+  const home = mergeHomeContent(content.home);
+
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: profile.name,
     url: siteUrl,
-    jobTitle: "Full-Stack Developer and AI Engineer",
+    jobTitle: profile.role,
     description: resume.summary,
     sameAs: profile.links.map((link) => link.href),
     alumniOf: {
@@ -39,50 +42,21 @@ export default async function Home() {
     .join("")
     .toUpperCase();
 
-  const [heroLabelA, heroLabelB] = home.hero.label.split(" / ");
-
   const capabilities: EditorialCapability[] = expertise.map((group, index) => ({
     title: group.title,
     items: group.items,
     description: group.description,
-    ...capabilityDetails[index],
+    numberLabel: String(index + 1).padStart(2, "0"),
+    icon: capabilityIcons[index % capabilityIcons.length],
   }));
 
-  // Short overview-strip copy, matched by title to `home.overview`.
-  const overviewDescriptions: Record<string, { description: string; icon: EditorialOverviewItem["icon"] }> = {
-    "Full-Stack Development": {
-      description: "Interfaces, servers and the APIs that connect them.",
-      icon: "stack",
-    },
-    "AI / Machine Learning": {
-      description: "Models trained, evaluated and put to work in products.",
-      icon: "ai",
-    },
-    "Backend Engineering": {
-      description: "Reliable services, authentication and data flow.",
-      icon: "backend",
-    },
-    "Intelligent Applications": {
-      description: "AI-powered products built end-to-end, ready to deploy.",
-      icon: "app",
-    },
-  };
-
-  const overview: EditorialOverviewItem[] = home.overview.map((title) => ({
-    title,
-    ...overviewDescriptions[title],
+  const overview: EditorialOverviewItem[] = home.overview.map((item, index) => ({
+    ...item,
+    icon: overviewIcons[index % overviewIcons.length],
   }));
 
   const tickerItems = Array.from(new Set(expertise.flatMap((group) => group.items)));
-
-  // Four technologies that genuinely appear in `expertise`, for the portrait tags.
-  const portraitTags = ["Python", "Next.js", "FastAPI", "Machine Learning"].filter((tag) =>
-    expertise.some((group) => group.items.includes(tag)),
-  );
-
-  const ctaSplitAt = home.cta.headline.indexOf("Let’s");
-  const ctaHeadlineLead = home.cta.headline.slice(0, ctaSplitAt).trim();
-  const ctaHeadlineEm = home.cta.headline.slice(ctaSplitAt).trim();
+  const portraitTags = tickerItems.slice(0, 4);
 
   const contactLinks: EditorialContactLink[] = profile.links.map((link) => ({
     label: link.label,
@@ -95,25 +69,29 @@ export default async function Home() {
     <>
       <JsonLd data={person} />
       <HomeEditorial
-        nav={navigation}
         initials={initials}
         name={profile.name}
-        tagline="Full-Stack / AI"
-        heroLabelA={heroLabelA}
-        heroLabelB={heroLabelB}
+        tagline={profile.role}
+        heroLabel={home.hero.label}
         headline={home.hero.headline}
         heroText={home.hero.description}
+        heroActions={home.hero.actions}
+        metadataLabels={home.hero.metadata}
         portraitSrc="/images/talha-rusman.png"
         portraitAlt={`Portrait of ${profile.name}`}
         availability={profile.availability}
         location={profile.location}
-        focus="AI Engineering & Full-Stack"
+        focus={home.hero.focus}
         portraitTags={portraitTags}
         overview={overview}
+        overviewHeading={home.copy.overviewHeading}
         tickerItems={tickerItems}
+        tickerHeading={home.copy.tickerHeading}
         capabilities={capabilities}
-        ctaHeadlineLead={ctaHeadlineLead}
-        ctaHeadlineEm={ctaHeadlineEm}
+        capabilitiesCopy={home.copy.capabilities}
+        contactCopy={home.copy.contact}
+        ctaHeadline={home.cta.headline}
+        ctaEmphasis={home.cta.emphasis}
         ctaText={home.cta.description}
         email={profile.email}
         contactLinks={contactLinks}

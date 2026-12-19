@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { HomeContent } from "@/data/home";
 
-export type EditorialNavItem = { label: string; href: string };
 export type EditorialCapability = {
   title: string;
   numberLabel: string;
@@ -14,17 +14,18 @@ export type EditorialCapability = {
 };
 export type EditorialOverviewItem = { title: string; description: string; icon: "stack" | "ai" | "backend" | "app" };
 export type EditorialContactLink = { label: string; value: string; href: string; external: boolean };
+type EditorialContactCopy = HomeContent["copy"]["contact"];
 
 type Props = {
-  nav: EditorialNavItem[];
   initials: string;
   name: string;
   tagline: string;
-  heroLabelA: string;
-  heroLabelB: string;
+  heroLabel: string;
   /** Hero headline (home.hero.headline); laid out in up to three lines. */
   headline: string;
   heroText: string;
+  heroActions: HomeContent["hero"]["actions"];
+  metadataLabels: HomeContent["hero"]["metadata"];
   portraitSrc: string;
   portraitAlt: string;
   availability: string | null;
@@ -32,10 +33,14 @@ type Props = {
   focus: string;
   portraitTags: string[];
   overview: EditorialOverviewItem[];
+  overviewHeading: string;
   tickerItems: string[];
+  tickerHeading: string;
   capabilities: EditorialCapability[];
-  ctaHeadlineLead: string;
-  ctaHeadlineEm: string;
+  capabilitiesCopy: HomeContent["copy"]["capabilities"];
+  contactCopy: EditorialContactCopy;
+  ctaHeadline: string;
+  ctaEmphasis: string;
   ctaText: string;
   email: string;
   contactLinks: EditorialContactLink[];
@@ -43,7 +48,7 @@ type Props = {
 
 const ICONS: Record<string, React.ReactNode> = {
   stack: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="14" rx="2.5" />
       <path d="M8 21h8" />
       <path d="M12 18v3" />
@@ -52,26 +57,26 @@ const ICONS: Record<string, React.ReactNode> = {
     </svg>
   ),
   ai: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="3" />
       <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
     </svg>
   ),
   backend: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="4" width="18" height="6" rx="2" />
       <rect x="3" y="14" width="18" height="6" rx="2" />
       <path d="M7 7h.01M7 17h.01" />
     </svg>
   ),
   app: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z" />
       <path d="m9 12 2 2 4-4" />
     </svg>
   ),
   data: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
       <ellipse cx="12" cy="6" rx="8" ry="3" />
       <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
       <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
@@ -81,18 +86,17 @@ const ICONS: Record<string, React.ReactNode> = {
 
 const displayHref = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-function CopyEmailChip({ email }: { email: string }) {
-  const [state, setState] = useState<"idle" | "copied">("idle");
+function CopyEmailChip({ email, copyLabels }: { email: string; copyLabels: EditorialContactCopy }) {
+  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
+      setState("copied");
     } catch {
-      // Clipboard access can fail (permissions, insecure context); the mailto
-      // link right next to this button still works either way.
+      setState("failed");
     }
-    setState("copied");
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setState("idle"), 1900);
   }
@@ -100,16 +104,22 @@ function CopyEmailChip({ email }: { email: string }) {
   return (
     <button type="button" onClick={copy} className={`he-copy-btn ${state === "copied" ? "he-is-done" : ""}`}>
       {state === "copied" ? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 13, height: 13 }}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 13, height: 13 }}>
           <path d="M20 6 9 17l-5-5" />
         </svg>
       ) : (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ width: 13, height: 13 }}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ width: 13, height: 13 }}>
           <rect x="9" y="9" width="11" height="11" rx="2.5" />
           <path d="M5 15V6a2 2 0 0 1 2-2h9" />
         </svg>
       )}
-      <span>{state === "copied" ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">
+        {state === "copied"
+          ? copyLabels.copiedEmailAction
+          : state === "failed"
+            ? copyLabels.failedEmailAction
+            : copyLabels.copyEmailAction}
+      </span>
     </button>
   );
 }
@@ -123,6 +133,18 @@ function CopyEmailChip({ email }: { email: string }) {
  * no placeholders).
  */
 type HeadlineLine = { text: string; em?: string; swash?: boolean };
+
+function emphasizeText(text: string, emphasis: string) {
+  const index = text.indexOf(emphasis);
+  if (!emphasis || index === -1) return text;
+  return (
+    <>
+      {text.slice(0, index)}
+      <em>{emphasis}</em>
+      {text.slice(index + emphasis.length)}
+    </>
+  );
+}
 
 /**
  * Splits the headline into the design's three lines: the opening words, a
@@ -220,13 +242,13 @@ export function HomeEditorial(props: Props) {
   }, []);
 
   const arrowRight = (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d="M5 12h14" />
       <path d="m12 5 7 7-7 7" />
     </svg>
   );
   const externalArrow = (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 13, height: 13 }}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 13, height: 13 }}>
       <path d="M7 17 17 7" />
       <path d="M8 7h9v9" />
     </svg>
@@ -245,9 +267,7 @@ export function HomeEditorial(props: Props) {
             <div className="he-hero__copy">
               <div className="he-eyebrow" data-he-reveal="fade" style={{ ["--he-d" as string]: "80ms" }}>
                 <span className="he-dot" />
-                {props.heroLabelA}
-                <span className="he-slash">/</span>
-                {props.heroLabelB}
+                {props.heroLabel}
               </div>
 
               <h1 className="he-hero__title">
@@ -268,7 +288,7 @@ export function HomeEditorial(props: Props) {
                       ) : (
                         line.text
                       )}
-                    </span>
+                    </span>{" "}
                   </span>
                 ))}
               </h1>
@@ -279,19 +299,19 @@ export function HomeEditorial(props: Props) {
 
               <div className="he-hero__actions" data-he-reveal style={{ ["--he-d" as string]: "680ms" }}>
                 <Link href="/projects" className="he-btn he-btn--dark he-btn--magnetic">
-                  Explore My Work
+                  {props.heroActions.projects}
                   {arrowRight}
                 </Link>
                 <Link href="/contact" className="he-btn he-btn--line he-btn--magnetic">
-                  Get In Touch
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  {props.heroActions.contact}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 6h16v12H4z" />
                     <path d="m4 7 8 6 8-6" />
                   </svg>
                 </Link>
                 <Link href="/resume" className="he-btn he-btn--line">
-                  Download Resume
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  {props.heroActions.resume}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 3v12" />
                     <path d="m7 12 5 5 5-5" />
                     <path d="M5 21h14" />
@@ -303,16 +323,16 @@ export function HomeEditorial(props: Props) {
                 {props.availability ? (
                   <div className="he-meta-item">
                     <span className="he-live" />
-                    <span className="he-k">Available for</span>
+                    <span className="he-k">{props.metadataLabels.availability}</span>
                     <span className="he-v">{props.availability}</span>
                   </div>
                 ) : null}
                 <div className="he-meta-item">
-                  <span className="he-k">Based in</span>
+                  <span className="he-k">{props.metadataLabels.location}</span>
                   <span className="he-v">{props.location}</span>
                 </div>
                 <div className="he-meta-item">
-                  <span className="he-k">Focus</span>
+                  <span className="he-k">{props.metadataLabels.focus}</span>
                   <span className="he-v">{props.focus}</span>
                 </div>
               </div>
@@ -336,9 +356,7 @@ export function HomeEditorial(props: Props) {
                   <span className="he-avatar">{props.initials}</span>
                   <span>
                     <strong>{props.name}</strong>
-                    <small>
-                      {props.heroLabelA} / {props.heroLabelB}
-                    </small>
+                    <small>{props.tagline}</small>
                   </span>
                 </div>
               </div>
@@ -356,7 +374,7 @@ export function HomeEditorial(props: Props) {
         {/* ============================ OVERVIEW STRIP ============================ */}
         <section className="he-strip" aria-labelledby="he-strip-title">
           <h2 id="he-strip-title" className="he-sr">
-            Core capabilities
+            {props.overviewHeading}
           </h2>
           <div className="he-strip__grid he-container">
             {props.overview.map((item, index) => (
@@ -372,8 +390,8 @@ export function HomeEditorial(props: Props) {
         </section>
 
         {/* ============================ TICKER ============================ */}
-        <section className="he-ticker" aria-label="Technology stack">
-          <div className="he-ticker__head">Currently working with</div>
+        <section className="he-ticker" aria-label={props.tickerHeading}>
+          <div className="he-ticker__head">{props.tickerHeading}</div>
           <div className="he-ticker__mask">
             <div className="he-ticker__track">
               {[0, 1].map((copy) => (
@@ -396,16 +414,14 @@ export function HomeEditorial(props: Props) {
             <div className="he-section-head">
               <div>
                 <div className="he-section-label" data-he-reveal="fade">
-                  <span className="he-num">01</span> Engineering capabilities
+                  <span className="he-num">01</span> {props.capabilitiesCopy.label}
                 </div>
                 <h2 className="he-section-title" data-he-reveal style={{ ["--he-d" as string]: "100ms" }}>
-                  Three disciplines, <em>one</em> engineering practice.
+                  {emphasizeText(props.capabilitiesCopy.headline, props.capabilitiesCopy.emphasis)}
                 </h2>
               </div>
               <p className="he-section-sub" data-he-reveal style={{ ["--he-d" as string]: "200ms" }}>
-                I don&rsquo;t treat these as separate lanes. Most of what I build sits at the
-                intersection of a trained model, a well-designed backend, and an interface
-                people can actually use.
+                {props.capabilitiesCopy.description}
               </p>
             </div>
 
@@ -441,13 +457,11 @@ export function HomeEditorial(props: Props) {
           <div className="he-contact__bg" />
           <div className="he-container">
             <div className="he-contact__label" data-he-reveal="fade">
-              Let&rsquo;s build something
+              {props.contactCopy.label}
             </div>
 
             <h2 className="he-contact__title" data-he-reveal style={{ ["--he-d" as string]: "120ms" }}>
-              {props.ctaHeadlineLead}
-              <br />
-              <em>{props.ctaHeadlineEm}</em>
+              {emphasizeText(props.ctaHeadline, props.ctaEmphasis)}
             </h2>
 
             <p className="he-contact__text" data-he-reveal style={{ ["--he-d" as string]: "220ms" }}>
@@ -456,27 +470,27 @@ export function HomeEditorial(props: Props) {
 
             <div className="he-contact__cta" data-he-reveal style={{ ["--he-d" as string]: "320ms" }}>
               <Link href="/contact" className="he-btn he-btn--big he-btn--light he-btn--magnetic">
-                Start a conversation
+                {props.contactCopy.primaryAction}
                 <span className="he-btn__arrow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ width: 15, height: 15 }}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ width: 15, height: 15 }}>
                     <path d="M5 12h14" />
                     <path d="m12 5 7 7-7 7" />
                   </svg>
                 </span>
               </Link>
               <Link href="/projects" className="he-btn he-btn--big he-btn--outline-dark">
-                See selected work
+                {props.contactCopy.secondaryAction}
               </Link>
             </div>
 
             <div className="he-contact__cards">
               <div className="he-c-card" data-he-reveal style={{ ["--he-d" as string]: "0ms" }}>
-                <div className="he-c-card__k">Email</div>
+                <div className="he-c-card__k">{props.contactCopy.emailLabel}</div>
                 <div className="he-c-card__v">{props.email}</div>
                 <div className="he-c-card__row">
-                  <CopyEmailChip email={props.email} />
+                  <CopyEmailChip email={props.email} copyLabels={props.contactCopy} />
                   <a className="he-c-card__link" href={`mailto:${props.email}`}>
-                    Write an email
+                    {props.contactCopy.writeEmailAction}
                     {externalArrow}
                   </a>
                 </div>
@@ -488,7 +502,7 @@ export function HomeEditorial(props: Props) {
                   <div className="he-c-card__v">{displayHref(link.value)}</div>
                   <div className="he-c-card__row">
                     <a className="he-c-card__link" href={link.href} target="_blank" rel="noopener noreferrer">
-                      Open {link.label}
+                      {props.contactCopy.openLinkAction} {link.label}
                       {externalArrow}
                     </a>
                   </div>
@@ -496,12 +510,6 @@ export function HomeEditorial(props: Props) {
               ))}
             </div>
 
-            <div className="he-contact__note">
-              <p data-he-reveal="fade">Good software starts with a good conversation.</p>
-              <div className="he-mono" data-he-reveal="fade" style={{ ["--he-d" as string]: "120ms" }}>
-                Response time &mdash; usually within 24 hours
-              </div>
-            </div>
           </div>
         </section>
       </div>
