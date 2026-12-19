@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { mergeHomeContent } from "@/data/home";
 import { sectionKeys, staticContent, type SiteContent } from "@/data/site-content";
 
 /** Cache tag the backend invalidates (via /api/revalidate) after every admin save. */
@@ -29,7 +30,9 @@ export async function getSiteContent(): Promise<SiteContent> {
 
     const merged = { ...staticContent } as Record<string, unknown>;
     for (const key of sectionKeys) {
-      if (remote[key] !== undefined) merged[key] = remote[key];
+      if (remote[key] !== undefined) {
+        merged[key] = key === "home" ? mergeHomeContent(remote[key]) : remote[key];
+      }
     }
     // An empty project list from the backend is respected (the admin deleted them).
     if (Array.isArray(remote.projects)) merged.projects = remote.projects;

@@ -32,9 +32,32 @@ const profile = z.strictObject({
 });
 
 const home = z.strictObject({
-  hero: z.strictObject({ label: text, headline: text, description: text }),
-  overview: textList,
-  cta: z.strictObject({ headline: text, description: text }),
+  hero: z.strictObject({
+    label: text,
+    headline: text,
+    description: text,
+    focus: text,
+    actions: z.strictObject({ projects: text, contact: text, resume: text }),
+    metadata: z.strictObject({ availability: text, location: text, focus: text }),
+  }),
+  overview: z.array(z.strictObject({ title: text, description: text })).min(1),
+  copy: z.strictObject({
+    overviewHeading: text,
+    tickerHeading: text,
+    capabilities: z.strictObject({ label: text, headline: text, emphasis: text, description: text }),
+    contact: z.strictObject({
+      label: text,
+      primaryAction: text,
+      secondaryAction: text,
+      emailLabel: text,
+      writeEmailAction: text,
+      copyEmailAction: text,
+      copiedEmailAction: text,
+      failedEmailAction: text,
+      openLinkAction: text,
+    }),
+  }),
+  cta: z.strictObject({ headline: text, emphasis: text, description: text }),
 });
 
 const about = z.strictObject({
@@ -93,7 +116,9 @@ const experience = z.strictObject({
   achievements: z.array(z.strictObject({ title: text, context: text })),
 });
 
-const expertise = z.array(z.strictObject({ title: text, items: textList, description: text }));
+const expertise = z
+  .array(z.strictObject({ title: text, items: textList.min(1), description: text }))
+  .min(1);
 
 const skills = z.array(
   z.strictObject({

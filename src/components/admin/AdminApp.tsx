@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { mergeHomeContent } from "@/data/home";
 import { ApiError, BACKEND_URL, api, session, type Issue } from "./api";
 import { FieldEditor, blankLike, cleanForSave, type Json } from "./FieldEditor";
 
@@ -106,8 +107,9 @@ function SectionEditor({ sectionKey, onAuthError }: { sectionKey: string; onAuth
     api<{ data: Json }>(`/sections/${sectionKey}`)
       .then((res) => {
         if (cancelled) return;
-        setData(res.data);
-        setSaved(JSON.stringify(res.data));
+        const sectionData = sectionKey === "home" ? mergeHomeContent(res.data) : res.data;
+        setData(sectionData);
+        setSaved(JSON.stringify(sectionData));
         setErrors(new Map());
         setStatus(null);
       })

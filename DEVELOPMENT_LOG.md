@@ -486,3 +486,14 @@ Owner asked for the home page's colors and look on every page, and for every pag
 - New `src/styles/case-study-page.css` (`cs-`); rewritten `src/app/projects/[slug]/page.tsx` (keeps the Suspense boundary so projects added in /admin render on first request). The old `src/sections/case-study/*` components are no longer rendered.
 - Fix: the floating tag overlapped the last architecture layer (extra bottom padding in the hero diagram, desktop and mobile).
 - Note: a local `.env.local` now exists (created during backend setup), so local builds read the backend at BACKEND_URL; with the backend off, pages fall back to src/data.
+
+## Landing page content editing (2026-12-19)
+
+**Skills used:** `frontend-design`, `vercel-react-best-practices`, `web-design-guidelines`.
+
+- Moved landing-page headings, supporting copy, hero actions and metadata labels, overview descriptions, ticker label, capability-section text and contact actions into the editable Home content.
+- Kept typography emphasis configurable instead of splitting copy around hardcoded words. Capability cards and portrait tags now follow the editable expertise list; profile role supplies structured data and portrait-caption copy.
+- Updated the backend's strict Home schema and regenerated `backend/seed/content.json`. Legacy title-only overview entries are normalized with defaults for the page and admin editor, allowing existing database content to be edited and saved in the new shape.
+- Removed the unverified response-time statement. Clipboard failure now reports failure rather than a false copied state; decorative icons are hidden from assistive technology, and spacing between visual hero-heading lines is preserved in the text content.
+- Browser checked the desktop hero and a narrow mobile viewport; no horizontal overflow. Lint, frontend/backend type checks, production build and seed validation passed. Legacy content merging was checked with a focused runtime assertion.
+- Not verified: Safari, Firefox, real mobile devices or screen readers. A development-only Next.js instant-navigation insight appeared during browser review; the production build passed.

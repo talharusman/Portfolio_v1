@@ -254,3 +254,11 @@ Skills used: `frontend-design`'s system (no new visual style), `web-design-guide
 - [x] All content from each project's data (editable in /admin); the reference's sample project "JazaPay", interview quote, 32%/2 taps/8 businesses/0.9s metrics, timeline and example.com links were not used. Owner-missing details show "To be added"; Visit Site / Source Code appear only when `liveUrl` / `repoUrl` are set
 - [x] Verified: lint, tsc, build; all six case studies at 390 and 1440px (no overflow, floating tags never cover the diagram); no console errors
 - [ ] Owner: fill in the "To be added" parts (why it mattered, alternatives, contribution, challenges, results, learnings) and screenshots, now possible from /admin → Projects
+
+## Landing page content editing (2026-12-19)
+- [x] Move home-page hero actions and metadata labels, overview copy, ticker heading, capability section copy and contact labels/actions into the editable Home section.
+- [x] Update strict backend validation and the generated seed; adapt older Home records in both the site and admin editor so existing content remains usable.
+- [x] Keep section emphasis configurable, derive capability/portrait labels from site data, and remove the unverified response-time claim.
+- [x] Verify lint, frontend/backend type checks, production build, seed validation and legacy-content merging; browser-check desktop and mobile layouts for horizontal overflow.
+- [ ] Investigate the Next.js development-only instant-navigation insight; it also appears on other routes using `getSiteContent()`.
+- [ ] Recheck on Safari/Firefox, physical mobile devices and screen readers.
