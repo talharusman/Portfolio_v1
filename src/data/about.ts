@@ -13,6 +13,8 @@ export const about = {
       "I’m studying Artificial Intelligence at FAST-NUCES in Karachi, working toward a BS in Artificial Intelligence.",
       "The degree is where my two interests meet: building machine learning systems, and building the software around them. I’m drawn to AI engineering and full-stack development in equal measure, and the projects in this portfolio sit across both.",
     ],
+
+    
     facts: [
       { term: "Degree", detail: "BS Artificial Intelligence" },
       { term: "University", detail: "FAST-NUCES, Karachi" },
