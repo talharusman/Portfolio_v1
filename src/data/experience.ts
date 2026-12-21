@@ -11,6 +11,8 @@ export type ExperienceEntryData = {
   responsibilities?: string[] | Todo;
   technologies?: string[];
   contributions: string[] | Todo;
+
+  
 };
 
 
